@@ -1,0 +1,187 @@
+================================================================================
+SQUAWK KING IA — IA BRAIN MERGE CHANGELOG
+================================================================================
+Date:       2026-06-30
+Version:    1.0.2 → 1.0.3
+Deploy to:  https://squawk.jp3aviation.com (Railway: comfortable-radiance / jp3aviation)
+Author:     Grok agent (per [REDACTED MECHANIC] request)
+
+================================================================================
+SUMMARY
+================================================================================
+Merged the full IA troubleshooting knowledge base from the D: drive master dev
+project into the production working copy. This unlocks Jamie Butcher CXO
+training, manual excerpt RAG, and real-world squawk imports for
+POST /api/troubleshoot/analyze (guided diagnosis).
+
+NO client/UI changes. Login intro remains jp3_intro.mp4 (airplane + thunder).
+NO animated 2026 logo copied from D: jp3-app.
+
+================================================================================
+SOURCE (copied FROM)
+================================================================================
+D:\JP3_web_files_troubleshooter\squawk-king-ia-v2\jp3-app\server\ia-agent\
+
+This is the main dev project found on D: during filesystem scan (2026-06-30).
+
+================================================================================
+DESTINATION (copied TO)
+================================================================================
+C:\Users\Joepa\jp3aviation-handoff-extracted\server\ia-agent\
+
+================================================================================
+FILES ADDED (111 new files, ~4.5 MB total in ia-agent/)
+================================================================================
+
+1) server/ia-agent/training/  (17 files, ~1.0 MB)
+   ├── methodology.md
+   │     Jamie Butcher CXO diagnostic workflow (inspect-before-replace,
+   │     one step at a time, post-inspection run format, sign-off rules)
+   ├── jamie-cxo-corpus.json
+   │     99 prime Jamie entries | 28 squawks | 21 tails | generated 2026-06-24
+   ├── reference-refs.json
+   ├── f-drive-scan.md
+   └── f-imports/  (13 text files)
+         ├── book-of-mx.txt, Book+of+MX.txt
+         ├── JP3-personal-experiences.txt
+         ├── JP3 personal experiences log summary.txt
+         ├── troubleshooting-outline.txt
+         ├── References and meanings.txt
+         ├── N15035 Right Engine Squawk.txt (+ hyphenated duplicate)
+         ├── N20102 Airframe Squawk log entry.txt (+ duplicate)
+         ├── N61866 Airframe squawk entry.txt (+ duplicate)
+         └── N20041-ANNUAL-2025.txt
+
+2) server/ia-agent/manuals/manual-knowledge.json  (1 file, ~1.4 MB)
+   └── 81 indexed manual entries | 55 with searchable excerpts
+       (Garmin, Piper, Cessna, Lycoming, AC refs, shop docs, etc.)
+
+3) server/ia-agent/manuals/text/  (93 files, ~3.2 MB)
+   └── Extracted plain-text from FAA/OEM PDFs for runtime RAG fallback
+       Examples: pa28-140_service_manual, PMA6000B_IM, Piper-Seneca manual,
+       C152_torque_specs, AC 43.13 excerpts, G1000 install manuals, etc.
+
+================================================================================
+FILES UNCHANGED (already present, verified identical or kept intentionally)
+================================================================================
+server/ia-agent/agent.ts          — identical to D: jp3-app (no overwrite)
+server/ia-agent/manuals.ts        — identical
+server/ia-agent/regulatory.ts     — identical
+server/ia-agent/paths.ts          — identical
+server/ia-agent/base44.ts         — KEPT production copy (only comment diffs vs D:)
+server/ia-agent/manuals/manuals-catalog.json  — identical
+server/ia-agent/manuals/manuals-index.json      — unchanged
+server/ia-agent/manuals/README.md               — unchanged
+server/ia-agent/regulatory/far-reference.json   — unchanged
+server/ia-agent/regulatory/ac-43-13-1b.json     — unchanged
+
+================================================================================
+CODE / CONFIG CHANGES (small — deploy + observability only)
+================================================================================
+- client/src/pages/LoginPage.tsx       — UNCHANGED (still uses jp3_intro.mp4)
+- client/src/components/JP3Logo.tsx    — NOT copied (animated logo stays off login)
+- client/src/lib/useSpinningLogoVideo.ts — NOT copied
+- server/routes.ts                     — /api/health extended: version, build, iaBrain flags
+- server/index.ts                      — startup log prints v1.0.3 ia-brain-merge
+- package.json / package-lock.json     — version 1.0.2 → 1.0.3
+- BUILD_ID.txt                         — deploy traceability marker
+- server/ia-agent/.deploy-manifest.json — records what was merged
+- railway.toml / nixpacks.toml         — build commands (see DEPLOY FIX below)
+- script/build.ts                      — clears dist before build; logs v1.0.3
+- .dockerignore                        — added (excludes node_modules, dist, .env)
+- No database schema changes
+- No new npm dependencies
+- No changes to POST /api/troubleshoot/analyze logic (already called buildIASystemPrompt)
+
+================================================================================
+WHAT THIS FIXES IN PRODUCTION
+================================================================================
+Before: buildIASystemPrompt() ran with empty fallbacks — IA behaved like a
+        generic LLM without Jamie cases, methodology, or manual excerpts.
+
+After:  /api/troubleshoot/analyze injects:
+        • Jamie methodology (methodology.md)
+        • Top 2 similar Jamie prime squawks (jamie-cxo-corpus.json scoring)
+        • Manual excerpts (manual-knowledge.json + manuals/text/)
+        • Regulatory context (was already present)
+
+================================================================================
+VERSION / DEPLOY MARKERS
+================================================================================
+package.json version:  1.0.2 → 1.0.3
+BUILD_ID.txt:          ia-brain-merge-2026-06-30-v1.0.3
+nixpacks.toml:         build echo updated for cache traceability
+
+================================================================================
+DEPLOY STATUS (2026-06-30, updated after build-log diagnosis)
+================================================================================
+LOCAL MERGE:     COMPLETE — 122 files in server/ia-agent/ (~4.5 MB)
+RAILWAY UPLOAD:  CONFIRMED — snapshot ~15 MB (includes ia-agent training + manuals)
+LIVE PRODUCTION: v1.0.3 DEPLOYED (Railway b17a6dd3, 2026-06-30 18:21 CDT)
+                 https://squawk.jp3aviation.com/api/health confirms iaBrain live
+CLI DEPLOYS:     FAILED until build fixes below; final deploy SUCCESS
+
+Verify live after successful deploy:
+  Invoke-RestMethod https://squawk.jp3aviation.com/api/health
+  Expected JSON fields:
+    version: "1.0.3"
+    build: "ia-brain-merge"
+    iaBrain.jamieCorpus: true
+    iaBrain.methodology: true
+    iaBrain.manualKnowledge: true
+    iaBrain.manualTextExtracts: true
+
+ROOT CAUSE (confirmed in Railway build logs):
+  buildCommand included: rm -rf node_modules/.cache dist
+  Railway mounts node_modules/.cache as a Docker cache volume.
+  Result: "rm: cannot remove 'node_modules/.cache': Device or resource busy"
+  → entire build exits code 1 → deployment FAILED
+
+FIX APPLIED (2026-06-30):
+  railway.toml:  buildCommand = "rm -rf dist && npm install && npm run build"
+  nixpacks.toml:   same — removed node_modules/.cache from rm
+  script/build.ts: still tries to clear .cache locally (with .catch — safe)
+  BUILD_ID.txt:    ia-brain-merge-2026-06-30-v1.0.3-fix-build
+
+NOTE: Last SUCCESS deploy (98643173) came from GitHub repo JP3MX/jp3aviation
+(branch main), not railway up. To make IA brain live via GitHub instead:
+  push this folder to JP3MX/jp3aviation main and let Railway auto-deploy.
+
+================================================================================
+POST-DEPLOY VERIFICATION CHECKLIST
+================================================================================
+[x] GET /api/health → version 1.0.3, iaBrain.jamieCorpus: true (verified 2026-06-30)
+[x] GET /api/health → ai.preferred: base44
+[~] POST /api/troubleshoot/analyze — live LLM blocked by billing on BOTH providers (2026-06-30)
+    • Base44: monthly message limit exceeded
+    • OpenAI fallback test: insufficient_quota (same day, after temporary Base44 disable)
+    • IA brain wiring CONFIRMED locally: N20041 Jamie mag-drop case injected in prompt
+    • Base44 env vars restored after OpenAI test; production back to ai.preferred: base44
+    Unblock: add Base44 paid credits OR add OpenAI billing at platform.openai.com
+[x] Railway upload ~20 MB (ia-agent + GLB models)
+[x] Login splash still uses jp3_intro.mp4 (unchanged in LoginPage.tsx)
+
+================================================================================
+FUTURE MERGES (NOT IN THIS DEPLOY — documented for reference)
+================================================================================
+From D: jp3-app (deferred):
+  - .visual-regression/ QA gold screenshots
+  - JP3Logo animated 2026 (nav only — login stays intro)
+
+BUILD FIX (also from D: jp3-app — required for Railway compile):
+  client/src/assets/models/  (4 GLB files, ~12.5 MB total)
+    ├── piper_pa28.glb       — Piper PA-28 (Cessna3D.tsx)
+    ├── cessna_citation.glb  — Citation II
+    ├── atr42.glb            — ATR-42
+    └── helicopter.glb       — helicopter model
+  Without these, vite build fails: ENOENT piper_pa28.glb
+
+From Python JP3_MXLog_Pro (deferred):
+  - summarize_evidence() pre-LLM local search
+  - offline_ai_suggest() fallback when API keys missing
+  - Wire DIAGNOSTIC_ENGINE as shared offline matcher
+
+From Flash Diagnostics (deferred):
+  - Symptom Tree wizard, dual-layer cause UI, discussion notes panel
+
+================================================================================

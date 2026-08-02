@@ -1,0 +1,14 @@
+[variables]
+NIXPACKS_NO_CACHE = '1'
+
+[phases.setup]
+nixPkgs = ["nodejs_20", "python3", "gcc", "gnumake"]
+
+[phases.install]
+cmds = ["npm install"]
+
+[phases.build]
+cmds = ["rm -rf dist && echo 'build-v1.0.3-ia-brain-merge' && npm run build"]
+
+[start]
+cmd = "npm start"

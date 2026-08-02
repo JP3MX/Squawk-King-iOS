@@ -1,0 +1,64 @@
+# Squawk King IA — Render Blueprint
+# Live service: srv-d951420js32c73f8ibu0
+# Dashboard: https://dashboard.render.com/web/srv-d951420js32c73f8ibu0
+# Deploy: connect JP3MX/jp3aviation (main) → Manual Deploy, or script/deploy-render.ps1
+# After sync, set secret env vars in Render (OPENAI_API_KEY, SESSION_SECRET, etc.)
+
+services:
+  - type: web
+    name: jp3aviation
+    runtime: node
+    region: oregon
+    plan: starter
+    branch: main
+    # IMPORTANT: leave blank — app lives at repo root, NOT SquawkKingIA_MASTER/
+    rootDir: ""
+    numInstances: 1
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    disk:
+      name: sqlite-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      - key: SQLITE_PATH
+        value: /opt/render/project/src/data/data.db
+      - key: IA_USE_LOCAL_BRAIN
+        value: "1"
+      - key: APP_URL
+        value: https://squawk.jp3aviation.com
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: STRIPE_SECRET_KEY
+        sync: false
+      - key: STRIPE_WEBHOOK_SECRET
+        sync: false
+      - key: STRIPE_PRICE_PRO_MONTHLY
+        sync: false
+      - key: STRIPE_PRICE_PRO_ANNUAL
+        sync: false
+      - key: STRIPE_PRICE_ENT_MONTHLY
+        sync: false
+      - key: STRIPE_PRICE_ENT_ANNUAL
+        sync: false
+      - key: SENDGRID_API_KEY
+        sync: false
+      - key: SENDGRID_FROM_EMAIL
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: DEMO_USER_PASSWORD
+        sync: false
+      - key: BASE44_API_KEY
+        sync: false
+      - key: VITE_REVENUECAT_API_KEY
+        sync: false

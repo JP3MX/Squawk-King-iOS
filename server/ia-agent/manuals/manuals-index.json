@@ -1,0 +1,846 @@
+{
+  "version": 2,
+  "generatedAt": "2026-06-24T03:13:17.8838583Z",
+  "extracted": 86,
+  "skipped": 7,
+  "failed": 7,
+  "entries": [
+    {
+      "id": "611a1810-94d3-40c1-bc36-fa05ac9425d5",
+      "fileName": "._ATP N222MN_CXK482_G1000 FAA 24 Mo PFD IFR ADSB CERTS_ ASPEN _G5_AIR DATA Calibrations .pdf",
+      "category": "avionics",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\Downloads\\._ATP N222MN_CXK482_G1000 FAA 24 Mo PFD IFR ADSB CERTS_ ASPEN _G5_AIR DATA Calibrations .pdf",
+      "extracted": true,
+      "charCount": 4089,
+      "note": "CACHED"
+    },
+    {
+      "id": "f5d45e6c-a48c-468d-8801-2ab0ac98aea8",
+      "fileName": "ATP N222MN_CXK482_G1000 FAA 24 Mo PFD IFR ADSB CERTS_ ASPEN _G5_AIR DATA Calibrations .pdf",
+      "category": "avionics",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\Downloads\\ATP N222MN_CXK482_G1000 FAA 24 Mo PFD IFR ADSB CERTS_ ASPEN _G5_AIR DATA Calibrations .pdf",
+      "extracted": true,
+      "charCount": 562,
+      "note": null
+    },
+    {
+      "id": "4f3a2a52-3b9f-43c3-bcec-a81c675cc2ad",
+      "fileName": "PMA6000B_IM.pdf",
+      "category": "avionics",
+      "fullPath": "D:\\250GBSD\\PMA6000B_IM.pdf",
+      "extracted": true,
+      "charCount": 58543,
+      "note": null
+    },
+    {
+      "id": "dd35cd2e-1e43-455c-9fc6-b4203619f354",
+      "fileName": "190-02291-02_10 GFC 500 Autopilot Manual.pdf",
+      "category": "avionics",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\190-02291-02_10 GFC 500 Autopilot Manual.pdf",
+      "extracted": true,
+      "charCount": 80032,
+      "note": "CACHED"
+    },
+    {
+      "id": "908067f8-88e6-4a65-a9c9-dfc3533f838f",
+      "fileName": "190-01112-10_08 Garmin G5.pdf",
+      "category": "avionics",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\190-01112-10_08 Garmin G5.pdf",
+      "extracted": true,
+      "charCount": 80032,
+      "note": "CACHED"
+    },
+    {
+      "id": "d9e46cf2-a273-42a2-b2d9-cd2699c37c6a",
+      "fileName": "G1000_CessnaNavIII_CockpitReferenceGuideAddendum_CessnaNavIII_.pdf",
+      "category": "airframe_cessna",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\G1000_CessnaNavIII_CockpitReferenceGuideAddendum_CessnaNavIII_.pdf",
+      "extracted": true,
+      "charCount": 24228,
+      "note": "CACHED"
+    },
+    {
+      "id": "35aaffbc-bd59-483f-b777-cc051fe6a7eb",
+      "fileName": "G1000_CessnaNavIII_LineMaintenanceManual_CessnaNavIII_.pdf",
+      "category": "airframe_cessna",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\G1000_CessnaNavIII_LineMaintenanceManual_CessnaNavIII_.pdf",
+      "extracted": true,
+      "charCount": 80032,
+      "note": "CACHED"
+    },
+    {
+      "id": "32563d15-ce01-4a57-9990-2eca3e962ec1",
+      "fileName": "Lycoming O-320 Operator's Manual.pdf",
+      "category": "engine",
+      "fullPath": "D:\\Lycoming O-320 Operator's Manual.pdf",
+      "extracted": true,
+      "charCount": 678,
+      "note": "CACHED"
+    },
+    {
+      "id": "dd3f1a2e-fbe6-4ff4-8fc9-4c01241e6a90",
+      "fileName": "Operators Manual OM_912 Series_Ed4_Rev2.pdf",
+      "category": "engine",
+      "fullPath": "D:\\Tecnam Pubs\\Rotax 912S3 Pubs\\Operators Manual OM_912 Series_Ed4_Rev2.pdf",
+      "extracted": true,
+      "charCount": 80032,
+      "note": "CACHED"
+    },
+    {
+      "id": "232c206b-12e6-4ca4-bb0e-15c9ac31e28f",
+      "fileName": "E-165, E-185 & E-225 continental eng. overhaul manual.pdf",
+      "category": "engine",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\US Aviation Logbook entries\\E-165, E-185 & E-225 continental eng. overhaul manual.pdf",
+      "extracted": true,
+      "charCount": 80032,
+      "note": "CACHED"
+    },
+    {
+      "id": "804dfc03-d963-4604-8e67-f35a5e5ac064",
+      "fileName": "Maintenance Manual Heavy MMH_912-914_Series_Ed2_Rev1.pdf",
+      "category": "engine",
+      "fullPath": "D:\\Tecnam Pubs\\Rotax 912S3 Pubs\\Maintenance Manual Heavy MMH_912-914_Series_Ed2_Rev1.pdf",
+      "extracted": true,
+      "charCount": 80032,
+      "note": "CACHED"
+    },
+    {
+      "id": "330352b0-b7bc-490d-8066-c08acf42aba6",
+      "fileName": "pa28-140 service manual.pdf",
+      "category": "airframe_piper",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\Work Files\\pa28-140 service manual.pdf",
+      "extracted": false,
+      "charCount": 0,
+      "note": "Extracted text too short (42 chars)"
+    },
+    {
+      "id": "e361603f-78a7-4372-8880-b456ad589d71",
+      "fileName": "marvel-schebler-OH_Maintenance manual.pdf",
+      "category": "fuel_carb",
+      "fullPath": "D:\\marvel-schebler-OH_Maintenance manual.pdf",
+      "extracted": true,
+      "charCount": 54246,
+      "note": "CACHED"
+    },
+    {
+      "id": "4a713e5e-a287-4658-8152-19f77cdf2572",
+      "fileName": "P2006T_AMM_-_Ed.3_Rev.7.pdf",
+      "category": "airframe_tecnam",
+      "fullPath": "D:\\P2006T_AMM_-_Ed.3_Rev.7.pdf",
+      "extracted": true,
+      "charCount": 126,
+      "note": "INDEX_CACHED"
+    },
+    {
+      "id": "912d81a4-f05f-421a-87e1-fd37e8f8dc50",
+      "fileName": "Parker Cleveland wheels and brakes IPC.pdf",
+      "category": "ipc_landing_gear",
+      "fullPath": "D:\\Parker Cleveland wheels and brakes IPC.pdf",
+      "extracted": true,
+      "charCount": 80032,
+      "note": "CACHED"
+    },
+    {
+      "id": "11ec4245-ae0f-4508-a330-c9d718f7b73e",
+      "fileName": "P2006T-IPC-Ed.5_Rev.0_Supplement.pdf",
+      "category": "ipc_tecnam",
+      "fullPath": "D:\\Tecnam Pubs\\P2006T-IPC-Ed.5_Rev.0_Supplement.pdf",
+      "extracted": true,
+      "charCount": 155,
+      "note": "INDEX_CACHED"
+    },
+    {
+      "id": "1353c07f-fffa-4603-b4c3-5129aaa132aa",
+      "fileName": "PMA6000B_AudioPanel Installation Manual.pdf",
+      "category": "avionics",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\PMA6000B_AudioPanel Installation Manual.pdf",
+      "extracted": true,
+      "charCount": 80032,
+      "note": "CACHED"
+    },
+    {
+      "id": "412c47e7-8209-45d2-8d90-9c85d69a0dbc",
+      "fileName": "Garmin G5 8.27 Installation Manual.pdf",
+      "category": "avionics",
+      "fullPath": "D:\\Garmin G5 8.27 Installation Manual.pdf",
+      "extracted": true,
+      "charCount": 80032,
+      "note": "CACHED"
+    },
+    {
+      "id": "61b9c4e3-ba2b-423b-a36c-fac097a5ee1e",
+      "fileName": "Garmin Inst.G500 Standby inst. installation manual.pdf",
+      "category": "avionics",
+      "fullPath": "D:\\Garmin Inst.G500 Standby inst. installation manual.pdf",
+      "extracted": true,
+      "charCount": 172,
+      "note": "INDEX_CACHED"
+    },
+    {
+      "id": "9898fa07-7a21-401f-b652-6eb0105a922a",
+      "fileName": "Installation Manual IM_912_Series_Ed3_Rev1.pdf",
+      "category": "engine",
+      "fullPath": "D:\\Tecnam Pubs\\Rotax 912S3 Pubs\\Installation Manual IM_912_Series_Ed3_Rev1.pdf",
+      "extracted": true,
+      "charCount": 80032,
+      "note": "CACHED"
+    },
+    {
+      "id": "1012eb0c-1722-45d6-9215-681248888630",
+      "fileName": "Bendix S20 S200Mag O-H manual.pdf",
+      "category": "ignition",
+      "fullPath": "D:\\Bendix S20 S200Mag O-H manual.pdf",
+      "extracted": true,
+      "charCount": 80032,
+      "note": "CACHED"
+    },
+    {
+      "id": "f808e493-ea61-419a-9240-bfe8c2ea3254",
+      "fileName": "ARI-Hartzell_Prop_Owners_Manual.pdf",
+      "category": "propeller",
+      "fullPath": "D:\\ARI-Hartzell_Prop_Owners_Manual.pdf",
+      "extracted": true,
+      "charCount": 23555,
+      "note": "CACHED"
+    },
+    {
+      "id": "a771b093-1fa8-4353-b418-44675674d922",
+      "fileName": "100 hr inspection - N12240 Cessna 72-TAA.pdf",
+      "category": "airframe_cessna",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\100 hr inspection - N12240 Cessna 72-TAA.pdf",
+      "extracted": true,
+      "charCount": 69659,
+      "note": "CACHED"
+    },
+    {
+      "id": "abbb79b5-22a4-49f5-9f16-d3f47436a202",
+      "fileName": "172 - 100 Hour Inspection - N696AG Cessna 172M.pdf",
+      "category": "airframe_cessna",
+      "fullPath": "D:\\Work Docs and cheatsheets\\172 - 100 Hour Inspection - N696AG Cessna 172M.pdf",
+      "extracted": true,
+      "charCount": 5171,
+      "note": "CACHED"
+    },
+    {
+      "id": "863d43ff-bf8a-462a-90e2-1050b147967b",
+      "fileName": "Cessna 172 50 HR Inspection Rev 9 Date November 22 2024.pdf",
+      "category": "airframe_cessna",
+      "fullPath": "D:\\NEW MAINT. INSPECTION FORMS\\Cessna 172 50 HR Inspection Rev 9 Date November 22 2024.pdf",
+      "extracted": true,
+      "charCount": 1537,
+      "note": "CACHED"
+    },
+    {
+      "id": "dd6fb332-eefb-468e-a305-410a7463be2b",
+      "fileName": "Cessna 172 100 Hr & Annual Inspection Rev 9 Date November 22, 2024.pdf",
+      "category": "airframe_cessna",
+      "fullPath": "D:\\NEW MAINT. INSPECTION FORMS\\Cessna 172 100 Hr & Annual Inspection Rev 9 Date November 22, 2024.pdf",
+      "extracted": true,
+      "charCount": 12820,
+      "note": "CACHED"
+    },
+    {
+      "id": "731405b4-f13a-4353-ad92-e788aa86302d",
+      "fileName": "Piper Seneca 50 Hr Inspection Rev 9 Date November 22, 2024.pdf",
+      "category": "airframe_piper",
+      "fullPath": "D:\\NEW MAINT. INSPECTION FORMS\\Piper Seneca 50 Hr Inspection Rev 9 Date November 22, 2024.pdf",
+      "extracted": true,
+      "charCount": 1971,
+      "note": "CACHED"
+    },
+    {
+      "id": "a4a946e8-4888-4913-a65a-eceef7076084",
+      "fileName": "Piper Seneca 100 Hr & Annual Inspection Rev 9 Date November 22, 2024.pdf",
+      "category": "airframe_piper",
+      "fullPath": "D:\\NEW MAINT. INSPECTION FORMS\\Piper Seneca 100 Hr & Annual Inspection Rev 9 Date November 22, 2024.pdf",
+      "extracted": true,
+      "charCount": 14867,
+      "note": "CACHED"
+    },
+    {
+      "id": "1df3476c-cfd9-4205-9534-aff764bd51dc",
+      "fileName": "Squawk Inspection Sheet.pdf",
+      "category": "inspection_procedures",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\Squawk Inspection Sheet.pdf",
+      "extracted": true,
+      "charCount": 80032,
+      "note": "CACHED"
+    },
+    {
+      "id": "e2eb5361-693e-4750-8771-6f8e324c3d1b",
+      "fileName": "Appendix A, Aircraft Inspection Checklist Rev 9 Date November 22, 2024.pdf",
+      "category": "inspection_procedures",
+      "fullPath": "D:\\NEW MAINT. INSPECTION FORMS\\Appendix A, Aircraft Inspection Checklist Rev 9 Date November 22, 2024.pdf",
+      "extracted": true,
+      "charCount": 2530,
+      "note": "CACHED"
+    },
+    {
+      "id": "b1b141ae-5963-452c-96b4-6b85a4b3edb3",
+      "fileName": "Annual logbook template N61866.pdf",
+      "category": "inspection_procedures",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\Annual logbook template N61866.pdf",
+      "extracted": true,
+      "charCount": 80032,
+      "note": "CACHED"
+    },
+    {
+      "id": "1b9adf6e-f1f9-47f5-bfbd-d26c43442be5",
+      "fileName": "L3 NGT-900 Supplemental flight manual.pdf",
+      "category": "avionics",
+      "fullPath": "D:\\L3 NGT-900 Supplemental flight manual.pdf",
+      "extracted": true,
+      "charCount": 80032,
+      "note": "CACHED"
+    },
+    {
+      "id": "c53f53c6-bab6-4fc9-9623-76271d84d6be",
+      "fileName": "Lycoming Service Instruction No. 1068A-Master.PDF",
+      "category": "engine",
+      "fullPath": "D:\\Lycoming Service Instruction No. 1068A-Master.PDF",
+      "extracted": true,
+      "charCount": 3370,
+      "note": "CACHED"
+    },
+    {
+      "id": "15679323-e9f2-4046-91a6-8df75c5b88ec",
+      "fileName": "Lycoming Valve clearance.pdf",
+      "category": "engine",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\Lycoming Valve clearance.pdf",
+      "extracted": true,
+      "charCount": 80032,
+      "note": "CACHED"
+    },
+    {
+      "id": "8c0d2534-a9d1-48ea-89f0-fcaf05121202",
+      "fileName": "IO_26LIO-360-C_20_26_20HIO_2CTIO_26AEIO-360_20PC-406-2.pdf",
+      "category": "engine",
+      "fullPath": "D:\\IO_26LIO-360-C_20_26_20HIO_2CTIO_26AEIO-360_20PC-406-2.pdf",
+      "extracted": true,
+      "charCount": 47497,
+      "note": "CACHED"
+    },
+    {
+      "id": "fb5e862b-a258-4ce7-a47e-a8474af1ec1e",
+      "fileName": "Oil Pressure issue - N12240 Cessna 172M-TAA.pdf",
+      "category": "airframe_cessna",
+      "fullPath": "D:\\Work Docs and cheatsheets\\Oil Pressure issue - N12240 Cessna 172M-TAA.pdf",
+      "extracted": true,
+      "charCount": 475,
+      "note": "CACHED"
+    },
+    {
+      "id": "ef2a7534-1e5a-422e-ae67-d2f0581220ee",
+      "fileName": "172GM.LB.Acft.5.8.26.pdf",
+      "category": "airframe_cessna",
+      "fullPath": "D:\\Work Docs and cheatsheets\\172GM.LB.Acft.5.8.26.pdf",
+      "extracted": true,
+      "charCount": 3433,
+      "note": "CACHED"
+    },
+    {
+      "id": "f7466b47-a79f-44a2-a8bc-9d2174f297de",
+      "fileName": "N696AG Cessna 172M Instructor side mic port does not work -.pdf",
+      "category": "airframe_cessna",
+      "fullPath": "D:\\Work Docs and cheatsheets\\N696AG Cessna 172M Instructor side mic port does not work -.pdf",
+      "extracted": true,
+      "charCount": 311,
+      "note": "CACHED"
+    },
+    {
+      "id": "33e81141-d237-45aa-861b-9f35bd46f544",
+      "fileName": "N9730V Cessna LB All eng change.pdf",
+      "category": "airframe_cessna",
+      "fullPath": "D:\\Work Docs and cheatsheets\\N9730V Cessna LB All eng change.pdf",
+      "extracted": true,
+      "charCount": 7075,
+      "note": "CACHED"
+    },
+    {
+      "id": "4493389d-943f-4ddf-b9ae-9cd035f4d155",
+      "fileName": "C152 torque specs.pdf",
+      "category": "airframe_cessna",
+      "fullPath": "D:\\250GBSD\\C152 torque specs.pdf",
+      "extracted": true,
+      "charCount": 4722,
+      "note": "CACHED"
+    },
+    {
+      "id": "b65fd1df-3b66-4697-87db-db845e5dab0c",
+      "fileName": "Torque values Piper.pdf",
+      "category": "airframe_piper",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\Torque values Piper.pdf",
+      "extracted": true,
+      "charCount": 39594,
+      "note": null
+    },
+    {
+      "id": "0184a8a8-a66d-4a76-9ab6-061b1e57ec06",
+      "fileName": "PIPER Landing Gear AD2005-13-16.pdf",
+      "category": "airframe_piper",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\US Aviation Logbook entries\\PIPER Landing Gear AD2005-13-16.pdf",
+      "extracted": true,
+      "charCount": 22859,
+      "note": null
+    },
+    {
+      "id": "e1a97840-ee52-4a9d-b16e-bbb258f345f1",
+      "fileName": "Typr Cert PA-34-200.pdf",
+      "category": "airframe_piper",
+      "fullPath": "D:\\Work Docs and cheatsheets\\Typr Cert PA-34-200.pdf",
+      "extracted": true,
+      "charCount": 43098,
+      "note": null
+    },
+    {
+      "id": "a9b20a66-d799-4a2a-8d66-81671ffe8c72",
+      "fileName": "PA 34_200 Seneca TCDS A7SO_R24.pdf",
+      "category": "airframe_piper",
+      "fullPath": "D:\\PA 34_200 Seneca TCDS A7SO_R24.pdf",
+      "extracted": true,
+      "charCount": 43457,
+      "note": null
+    },
+    {
+      "id": "730048cb-2ac0-40d1-9053-aa351fd5e923",
+      "fileName": "Piper-Seneca-I-Information-Manual-PA34-200.pdf",
+      "category": "airframe_piper",
+      "fullPath": "D:\\Work Docs and cheatsheets\\Piper-Seneca-I-Information-Manual-PA34-200.pdf",
+      "extracted": true,
+      "charCount": 80030,
+      "note": null
+    },
+    {
+      "id": "373f8568-409b-45b3-b1c1-9e903a783d06",
+      "fileName": "N4203Q.LB100HR.PROP.3.13.26.pdf",
+      "category": "propeller",
+      "fullPath": "D:\\Work Docs and cheatsheets\\N4203Q.LB100HR.PROP.3.13.26.pdf",
+      "extracted": true,
+      "charCount": 675,
+      "note": null
+    },
+    {
+      "id": "e535fedd-e217-4c26-aa2f-f2373ae95da6",
+      "fileName": "N79249.LB100HR.PROP.3.6.26.pdf",
+      "category": "propeller",
+      "fullPath": "D:\\Work Docs and cheatsheets\\N79249.LB100HR.PROP.3.6.26.pdf",
+      "extracted": true,
+      "charCount": 742,
+      "note": null
+    },
+    {
+      "id": "02f060e6-6d06-4410-88ac-51eeba852c0c",
+      "fileName": "ATA-CHAPTER-LIST.pdf",
+      "category": "reference_ata",
+      "fullPath": "D:\\Work Docs and cheatsheets\\ATA-CHAPTER-LIST.pdf",
+      "extracted": true,
+      "charCount": 2838,
+      "note": null
+    },
+    {
+      "id": "05901b1f-0ab7-4266-8497-8fccc8672bb6",
+      "fileName": "SL_1280.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\Work Files\\SL_1280.pdf",
+      "extracted": true,
+      "charCount": 2561,
+      "note": null
+    },
+    {
+      "id": "b5074d2e-34b1-4c2d-80e0-aa87a5d89981",
+      "fileName": "Avery5168 Logbook labels.pdf",
+      "category": "general",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\Avery5168 Logbook labels.pdf",
+      "extracted": true,
+      "charCount": 51654,
+      "note": "CACHED"
+    },
+    {
+      "id": "5757e9ee-dc15-418c-a553-eda86c2b68c8",
+      "fileName": "Untitled document - Google Docs.pdf",
+      "category": "general",
+      "fullPath": "D:\\Untitled document - Google Docs.pdf",
+      "extracted": true,
+      "charCount": 1646,
+      "note": null
+    },
+    {
+      "id": "59cdb19d-7c7d-4dae-9891-03b3d64488e5",
+      "fileName": "JoeP_Id.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\Downloads\\JoeP_Id.pdf",
+      "extracted": true,
+      "charCount": 71008,
+      "note": null
+    },
+    {
+      "id": "9a2f3116-6d37-47f9-bc06-fb4dadaf6f75",
+      "fileName": "LB33562Joe.P.pdf",
+      "category": "general",
+      "fullPath": "D:\\Work Docs and cheatsheets\\LB33562Joe.P.pdf",
+      "extracted": true,
+      "charCount": 2227,
+      "note": "CACHED"
+    },
+    {
+      "id": "80e6dc51-1035-4dce-8d1c-6f655888fe61",
+      "fileName": "N13056.Tappet Issue.4.21.26.pdf",
+      "category": "general",
+      "fullPath": "D:\\Work Docs and cheatsheets\\N13056.Tappet Issue.4.21.26.pdf",
+      "extracted": true,
+      "charCount": 1437,
+      "note": "CACHED"
+    },
+    {
+      "id": "8f924b30-a98f-46bc-8180-e98cb0d05c89",
+      "fileName": "N24766.LB Correction.3.11.26.pdf",
+      "category": "general",
+      "fullPath": "D:\\Work Docs and cheatsheets\\N24766.LB Correction.3.11.26.pdf",
+      "extracted": true,
+      "charCount": 1005,
+      "note": "CACHED"
+    },
+    {
+      "id": "e0f223b5-12d5-46bb-a1a9-98540795d89c",
+      "fileName": "N4203Q.LB100HR.ENG.3.13.26.pdf",
+      "category": "general",
+      "fullPath": "D:\\Work Docs and cheatsheets\\N4203Q.LB100HR.ENG.3.13.26.pdf",
+      "extracted": true,
+      "charCount": 1603,
+      "note": "CACHED"
+    },
+    {
+      "id": "329ff1a4-bfdb-432b-b2d3-8e94e475ea4f",
+      "fileName": "N12886. Tappet Issue.4.24.26.pdf",
+      "category": "general",
+      "fullPath": "D:\\Work Docs and cheatsheets\\N12886. Tappet Issue.4.24.26.pdf",
+      "extracted": true,
+      "charCount": 1226,
+      "note": "CACHED"
+    },
+    {
+      "id": "a2b58495-dfac-46a1-8300-d91fa40790a4",
+      "fileName": "N79249.LB100HR.ENG.3.6.26.pdf",
+      "category": "general",
+      "fullPath": "D:\\Work Docs and cheatsheets\\N79249.LB100HR.ENG.3.6.26.pdf",
+      "extracted": true,
+      "charCount": 2137,
+      "note": "CACHED"
+    },
+    {
+      "id": "a67ef0fd-9e2c-49b6-8b28-06920638857c",
+      "fileName": "Shop_Etiquette_Bullet_Points_Final_Joe_Palmas_III(1).pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\Shop_Etiquette_Bullet_Points_Final_Joe_Palmas_III(1).pdf",
+      "extracted": true,
+      "charCount": 1431,
+      "note": null
+    },
+    {
+      "id": "3cb48c6f-32aa-4157-8796-d2961166ccef",
+      "fileName": "Joe Palmas Eval22.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\EaseUS_Recovery\\08-14-2025 01.36.52\\USB Drive(F)\\Joe Palmas Eval22.pdf",
+      "extracted": true,
+      "charCount": 3048,
+      "note": null
+    },
+    {
+      "id": "ed9bdb7d-6a83-4264-92cc-313b9d4b8b5a",
+      "fileName": "Inop Equipment 91.207REV1 (D).pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\EaseUS_Recovery\\08-14-2025 01.36.52\\USB Drive(F)\\Inop Equipment 91.207REV1 (D).pdf",
+      "extracted": true,
+      "charCount": 1190,
+      "note": null
+    },
+    {
+      "id": "80943aad-d30f-4633-83b3-1c264ac419b6",
+      "fileName": "corridor.pdf",
+      "category": "general",
+      "fullPath": "D:\\corridor.pdf",
+      "extracted": true,
+      "charCount": 1123,
+      "note": null
+    },
+    {
+      "id": "0bd73ee1-0ac8-42d7-af13-480e9950d8b1",
+      "fileName": "PDF_000001.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\EaseUS_Recovery\\08-14-2025 01.36.52\\Reconstructed\\Documents\\pdf\\PDF_000001.pdf",
+      "extracted": true,
+      "charCount": 1190,
+      "note": null
+    },
+    {
+      "id": "730ce223-b480-456d-ae2b-c9e3537f219a",
+      "fileName": "Parts order sheet Rev1.pdf",
+      "category": "general",
+      "fullPath": "D:\\Parts order sheet Rev1.pdf",
+      "extracted": true,
+      "charCount": 465,
+      "note": null
+    },
+    {
+      "id": "77c892a5-bb83-48ca-905d-f8597dfaded1",
+      "fileName": "Parts_Order_Worksheet_US_Aviation_Academy.pdf",
+      "category": "general",
+      "fullPath": "D:\\Parts_Order_Worksheet_US_Aviation_Academy.pdf",
+      "extracted": true,
+      "charCount": 464,
+      "note": null
+    },
+    {
+      "id": "65a69e57-c563-4ce3-bbe8-ff94b68ba1f9",
+      "fileName": "DirectDepositAppFSCU.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\DirectDepositAppFSCU.pdf",
+      "extracted": true,
+      "charCount": 1710,
+      "note": null
+    },
+    {
+      "id": "9b80a012-1046-4cf7-ba91-2c6ca65e778b",
+      "fileName": "2Untitled document - Google Docs.pdf",
+      "category": "general",
+      "fullPath": "D:\\2Untitled document - Google Docs.pdf",
+      "extracted": true,
+      "charCount": 10360,
+      "note": null
+    },
+    {
+      "id": "e7f0826b-f78f-4a4c-a9f5-c1941298993d",
+      "fileName": "SQUAWK PAGT EXAMPLE.pdf",
+      "category": "general",
+      "fullPath": "D:\\SQUAWK PAGT EXAMPLE.pdf",
+      "extracted": false,
+      "charCount": 0,
+      "note": "Extracted text too short (8 chars)"
+    },
+    {
+      "id": "3c5988ad-e8bd-4742-88b3-240fb969589d",
+      "fileName": "Parts order sheet Rev1.0.pdf",
+      "category": "general",
+      "fullPath": "D:\\Parts order sheet Rev1.0.pdf",
+      "extracted": false,
+      "charCount": 0,
+      "note": "Extracted text too short (32 chars)"
+    },
+    {
+      "id": "7be27448-1570-494c-bf5b-b37cc64ea7a9",
+      "fileName": "JP3_logbook_activity (1).pdf",
+      "category": "general",
+      "fullPath": "D:\\JP3_logbook_activity (1).pdf",
+      "extracted": true,
+      "charCount": 325304,
+      "note": "CACHED"
+    },
+    {
+      "id": "de53e859-9465-41d3-8024-53bfcc671ef3",
+      "fileName": "Joes book-Aircraft Maintenance Challenges.pdf",
+      "category": "general",
+      "fullPath": "D:\\250GBSD\\Joes book-Aircraft Maintenance Challenges.pdf",
+      "extracted": true,
+      "charCount": 78480,
+      "note": null
+    },
+    {
+      "id": "5daf65c3-2662-46f9-9a26-7149a275c1a2",
+      "fileName": "sb-10-mcfarlane-aileron-hinge.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\Work Files\\sb-10-mcfarlane-aileron-hinge.pdf",
+      "extracted": true,
+      "charCount": 12939,
+      "note": null
+    },
+    {
+      "id": "95dfbec1-69a1-48d3-a478-0ad86fa191a8",
+      "fileName": "42199861001_STMT_10252025_419665_3941.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\Saved from Chrome\\42199861001_STMT_10252025_419665_3941.pdf",
+      "extracted": true,
+      "charCount": 4051,
+      "note": null
+    },
+    {
+      "id": "4011830b-27aa-4ae8-bb7e-554d8508fffe",
+      "fileName": "190-01499-00_f.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\Saved from the Google app\\190-01499-00_f.pdf",
+      "extracted": true,
+      "charCount": 39311,
+      "note": null
+    },
+    {
+      "id": "7b2550d7-7dad-4a71-86e3-ca0ed6ee40f0",
+      "fileName": "CapitalOne Credit Card Letters.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\CapitalOne Credit Card Letters.pdf",
+      "extracted": true,
+      "charCount": 2929,
+      "note": null
+    },
+    {
+      "id": "92a833d3-4012-460b-87aa-37f140930024",
+      "fileName": "AD Research N20041.pdf",
+      "category": "general",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\AD Research N20041.pdf",
+      "extracted": true,
+      "charCount": 445307,
+      "note": "CACHED"
+    },
+    {
+      "id": "75d08029-13cf-4063-a181-6d6dc7c78681",
+      "fileName": "Scan2024-09-29_001610.pdf",
+      "category": "general",
+      "fullPath": "D:\\250GBSD\\Scan2024-09-29_001610.pdf",
+      "extracted": true,
+      "charCount": 1297,
+      "note": null
+    },
+    {
+      "id": "c4683d20-803e-4dd0-89fe-12ad51efd8bc",
+      "fileName": "Incident Report.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\EaseUS_Recovery\\08-14-2025 01.36.52\\USB Drive(F)\\Incident Report.pdf",
+      "extracted": true,
+      "charCount": 1093,
+      "note": null
+    },
+    {
+      "id": "70c7217e-e5ed-4d65-b02c-ba891026a4f4",
+      "fileName": "Avery5168ShippingLabels.pdf",
+      "category": "general",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\Avery5168ShippingLabels.pdf",
+      "extracted": true,
+      "charCount": 80030,
+      "note": null
+    },
+    {
+      "id": "1e6e43e5-e0f3-4809-aaf6-72065880c799",
+      "fileName": "Scan2024-09-29_001400.pdf",
+      "category": "general",
+      "fullPath": "D:\\250GBSD\\Scan2024-09-29_001400.pdf",
+      "extracted": true,
+      "charCount": 3603,
+      "note": null
+    },
+    {
+      "id": "5a4b0cff-e46e-4b7a-8491-84603f5b82b8",
+      "fileName": "VTR-34.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\Saved from the Google app\\VTR-34.pdf",
+      "extracted": true,
+      "charCount": 10107,
+      "note": null
+    },
+    {
+      "id": "f701056b-f6a8-4ba3-aeb5-8c82ae876ed5",
+      "fileName": "900-00041-001_F_EFD1000_E5_Dual_EFI_Installation_Manual_FAA_Aprvd_v212.pdf",
+      "category": "general",
+      "fullPath": "D:\\250GBSD\\USB Drive\\Joes Backup\\900-00041-001_F_EFD1000_E5_Dual_EFI_Installation_Manual_FAA_Aprvd_v212.pdf",
+      "extracted": true,
+      "charCount": 80030,
+      "note": null
+    },
+    {
+      "id": "9832743d-0920-4261-9f35-08626b8c9c58",
+      "fileName": "Prescision training manual15-338e.pdf",
+      "category": "general",
+      "fullPath": "D:\\Prescision training manual15-338e.pdf",
+      "extracted": false,
+      "charCount": 0,
+      "note": "We’re sorry, the author of this document has set permissions that don’t allow the content to be re-used in other applications.\n(D:\\Prescision training manual15-338e.pdf)"
+    },
+    {
+      "id": "bb4a7a8f-3991-462e-8f43-1563e0e8c327",
+      "fileName": "servo_manual_prescision15-338e.pdf",
+      "category": "general",
+      "fullPath": "D:\\servo_manual_prescision15-338e.pdf",
+      "extracted": false,
+      "charCount": 0,
+      "note": "We’re sorry, the author of this document has set permissions that don’t allow the content to be re-used in other applications.\n(D:\\servo_manual_prescision15-338e.pdf)"
+    },
+    {
+      "id": "f75f937e-b964-4731-89a1-7273800a1e84",
+      "fileName": "D810 digital user manual1.pdf",
+      "category": "general",
+      "fullPath": "D:\\250GBSD\\D810 digital user manual1.pdf",
+      "extracted": false,
+      "charCount": 0,
+      "note": "Extracted text too short (77 chars)"
+    },
+    {
+      "id": "17cdfb6b-d67f-44ed-a171-4ac6eec7e851",
+      "fileName": "Hardware Kits.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\JP3 Aviation Services\\Hardware Kits.pdf",
+      "extracted": true,
+      "charCount": 1125,
+      "note": null
+    },
+    {
+      "id": "24e64537-d320-463d-88f4-62553da2d0d8",
+      "fileName": "SOP Manual Rev 11 Final.pdf",
+      "category": "general",
+      "fullPath": "D:\\SOP Manual Rev 11 Final.pdf",
+      "extracted": true,
+      "charCount": 60537,
+      "note": null
+    },
+    {
+      "id": "bb146e64-0352-42e7-a3bd-f5b89e001d56",
+      "fileName": "Emailing mm 761-781.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\Work Files\\Emailing mm 761-781.pdf",
+      "extracted": false,
+      "charCount": 0,
+      "note": "Sorry, we're having trouble converting your PDF to a Word document.\n(C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\Work Files\\Emailing mm 761-781.pdf)"
+    },
+    {
+      "id": "c460db0a-c81e-4c5a-aad8-e08a29d0865c",
+      "fileName": "190-01115-01_aw.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\Saved from Chrome\\190-01115-01_aw.pdf",
+      "extracted": true,
+      "charCount": 80030,
+      "note": null
+    },
+    {
+      "id": "a5af8cc9-5bfd-4845-b918-8af34b51b175",
+      "fileName": "Structures Manual 122195988-MIL-HDBK-5J-pdf.pdf",
+      "category": "general",
+      "fullPath": "D:\\Structures Manual 122195988-MIL-HDBK-5J-pdf.pdf",
+      "extracted": true,
+      "charCount": 157,
+      "note": "INDEX_CACHED"
+    },
+    {
+      "id": "4729a705-8555-4336-aa56-edea191190c9",
+      "fileName": "PDF_000004.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\EaseUS_Recovery\\08-14-2025 01.36.52\\Reconstructed\\Documents\\pdf\\PDF_000004.pdf",
+      "extracted": true,
+      "charCount": 222,
+      "note": "INDEX_CACHED"
+    },
+    {
+      "id": "b3d919fd-ac95-453f-adea-fae339501630",
+      "fileName": "PDF_000002.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\EaseUS_Recovery\\08-14-2025 01.36.52\\Reconstructed\\Documents\\pdf\\PDF_000002.pdf",
+      "extracted": true,
+      "charCount": 222,
+      "note": "INDEX_CACHED"
+    },
+    {
+      "id": "81674194-5ba9-4a85-80c0-2151f4d90218",
+      "fileName": "PDF_000003.pdf",
+      "category": "general",
+      "fullPath": "C:\\Users\\Joepa\\OneDrive\\Imports\\joepalmas82@gmail.com - Google Drive\\EaseUS_Recovery\\08-14-2025 01.36.52\\Reconstructed\\Documents\\pdf\\PDF_000003.pdf",
+      "extracted": true,
+      "charCount": 222,
+      "note": "INDEX_CACHED"
+    }
+  ]
+}

@@ -1,0 +1,320 @@
+{
+  "version": 1,
+  "source": "14 CFR (FAR) — Electronic Code of Federal Regulations",
+  "ecfrBase": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C",
+  "faaRegulationsUrl": "https://www.faa.gov/regulations_policies/faa_regulations",
+  "description": "Key FAR sections [REDACTED MECHANIC] cites in CXO logbook entries. Use eCFR for current regulatory text.",
+  "parts": [
+    {
+      "part": 43,
+      "title": "Maintenance, Preventive Maintenance, Rebuilding, and Alteration",
+      "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-43",
+      "sections": [
+        {
+          "section": "43.3",
+          "title": "Persons authorized to perform maintenance, preventive maintenance, rebuilding, and alterations",
+          "keywords": [
+            "who can sign",
+            "authorized",
+            "a&p",
+            "ia",
+            "repair station"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-43/section-43.3"
+        },
+        {
+          "section": "43.5",
+          "title": "Approval for return to service after maintenance, preventive maintenance, rebuilding, or alteration",
+          "keywords": [
+            "return to service",
+            "sign off",
+            "approval",
+            "airworthy"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-43/section-43.5"
+        },
+        {
+          "section": "43.7",
+          "title": "Persons authorized to approve aircraft for return to service",
+          "keywords": [
+            "ia",
+            "inspection authorization",
+            "annual",
+            "major repair",
+            "major alteration"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-43/section-43.7"
+        },
+        {
+          "section": "43.9",
+          "title": "Content, form, and disposition of maintenance records",
+          "keywords": [
+            "logbook",
+            "record",
+            "entry",
+            "description of work",
+            "approval for return to service"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-43/section-43.9"
+        },
+        {
+          "section": "43.11",
+          "title": "Content, form, and disposition of records for inspections",
+          "keywords": [
+            "inspection record",
+            "100 hour",
+            "annual",
+            "inspection entry"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-43/section-43.11"
+        },
+        {
+          "section": "43.13",
+          "title": "Performance rules (general)",
+          "keywords": [
+            "performance rules",
+            "manufacturer data",
+            "acceptable data",
+            "ac 43.13"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-43/section-43.13",
+          "note": "Manufacturer's maintenance manual is primary; AC 43.13-1B is acceptable methods when needed"
+        },
+        {
+          "section": "43.15",
+          "title": "Additional performance rules for inspections",
+          "keywords": [
+            "inspection scope",
+            "annual",
+            "100 hour",
+            "progressive"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-43/section-43.15"
+        }
+      ],
+      "appendices": [
+        {
+          "appendix": "D",
+          "title": "Scope and Detail of Items to be Included in Annual and 100-Hour Inspections",
+          "keywords": [
+            "100 hour",
+            "annual",
+            "inspection checklist",
+            "scope",
+            "items",
+            "airframe inspection",
+            "engine inspection",
+            "propeller inspection"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-43/appendix-Appendix%20D%20to%20Part%2043",
+          "jp3Usage": "[REDACTED MECHANIC] uses FAR 43 Appendix D as checklist for every 100hr inspection on airframe, engine, and propeller"
+        }
+      ]
+    },
+    {
+      "part": 91,
+      "title": "General Operating and Flight Rules",
+      "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-91",
+      "sections": [
+        {
+          "section": "91.205",
+          "title": "Powered civil aircraft with standard category U.S. airworthiness certificates: Instrument and equipment requirements",
+          "keywords": [
+            "required equipment",
+            "vfr",
+            "ifr",
+            "instruments",
+            "day",
+            "night"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-91/section-91.205"
+        },
+        {
+          "section": "91.207",
+          "title": "Emergency locator transmitters",
+          "keywords": [
+            "elt",
+            "emergency locator",
+            "battery",
+            "self-test",
+            "inspection"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-91/section-91.207",
+          "subsections": [
+            {
+              "subsection": "91.207(d)",
+              "title": "ELT inspection requirements",
+              "keywords": [
+                "elt inspection",
+                "annual",
+                "100 hour",
+                "self-test",
+                "ack"
+              ],
+              "jp3Usage": "Every [REDACTED MECHANIC] 100hr airframe entry includes ELT inspection per FAR 91.207(d) and ACK ops manual self-test"
+            }
+          ]
+        },
+        {
+          "section": "91.213",
+          "title": "Inoperative instruments and equipment",
+          "keywords": [
+            "inop",
+            "minimum equipment",
+            "placard",
+            "deferred",
+            "mel",
+            "koel"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-91/section-91.213"
+        },
+        {
+          "section": "91.409",
+          "title": "Inspections",
+          "keywords": [
+            "100 hour",
+            "annual",
+            "inspection due",
+            "progressive",
+            "calendar",
+            "hours"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-91/section-91.409",
+          "subsections": [
+            {
+              "subsection": "91.409(a)",
+              "title": "Annual inspection",
+              "keywords": [
+                "annual",
+                "12 calendar months"
+              ]
+            },
+            {
+              "subsection": "91.409(b)",
+              "title": "100-hour inspection",
+              "keywords": [
+                "100 hour",
+                "100hr",
+                "flight school",
+                "for hire"
+              ],
+              "jp3Usage": "[REDACTED MECHANIC] opens every 100hr entry with 'Accomplished 100 hour inspection required by FAR 91.409(b)'"
+            },
+            {
+              "subsection": "91.409(c)",
+              "title": "Other inspection programs",
+              "keywords": [
+                "progressive",
+                "approved program"
+              ]
+            }
+          ]
+        },
+        {
+          "section": "91.417",
+          "title": "Maintenance records",
+          "keywords": [
+            "records",
+            "logbook",
+            "retention",
+            "transfer",
+            "permanent records"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-91/section-91.417"
+        }
+      ]
+    },
+    {
+      "part": 65,
+      "title": "Certification: Airmen Other Than Flight Crewmembers",
+      "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-65",
+      "sections": [
+        {
+          "section": "65.85",
+          "title": "Inspection authorization: Renewal",
+          "keywords": [
+            "ia renewal",
+            "inspection authorization"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-65/section-65.85"
+        },
+        {
+          "section": "65.91",
+          "title": "Inspection authorization: Privileges and limitations",
+          "keywords": [
+            "ia privileges",
+            "annual",
+            "major repair",
+            "major alteration",
+            "progressive"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-65/section-65.91"
+        },
+        {
+          "section": "65.95",
+          "title": "Inspection authorization: Performance of inspection",
+          "keywords": [
+            "ia inspection",
+            "annual inspection performance"
+          ],
+          "ecfrUrl": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-D/part-65/section-65.95"
+        }
+      ]
+    }
+  ],
+  "squawkToFar": {
+    "inspection": [
+      "91.409(b)",
+      "43.15",
+      "43 Appendix D",
+      "43.11"
+    ],
+    "annual": [
+      "91.409(a)",
+      "43.15",
+      "43 Appendix D",
+      "65.91"
+    ],
+    "elt": [
+      "91.207(d)",
+      "43 Appendix D"
+    ],
+    "inop_equipment": [
+      "91.213",
+      "91.205"
+    ],
+    "logbook_entry": [
+      "43.9",
+      "43.11",
+      "91.417"
+    ],
+    "return_to_service": [
+      "43.5",
+      "43.7",
+      "43.9"
+    ],
+    "major_repair": [
+      "43.7",
+      "43.9",
+      "65.91"
+    ],
+    "electrical": [
+      "43.13",
+      "AC 43.13-1B Ch 8"
+    ],
+    "wiring": [
+      "43.13",
+      "AC 43.13-1B Ch 4",
+      "AC 43.13-1B Ch 8"
+    ],
+    "sheet_metal": [
+      "43.13",
+      "AC 43.13-1B Ch 4"
+    ],
+    "avionics": [
+      "43.13",
+      "91.205",
+      "91.213"
+    ]
+  }
+}

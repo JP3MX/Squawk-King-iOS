@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "source": "F:\\OneDrive\\...\\References and meanings.docx",
+  "trainingTier": "reference",
+  "description": "Manual cross-reference list for logbook citations — not diagnostic sequencing",
+  "references": {
+    "engine": [
+      "Champion V6-R Revised Aug 2014 (sparkplug and oil filter SM)",
+      "Lycoming SI1191A Sept 1998",
+      "Lycoming SI1042AH Apr 2020 (cylinder compression test)",
+      "Lycoming SB480F May 2017 (approved spark plugs)",
+      "Lycoming O/M 60294-7 dated 7/1/2011",
+      "Lycoming Overhaul Manual",
+      "Lycoming SI 1324C May 2009",
+      "Lycoming SI 1427C (crank shaft oil seals)",
+      "Lycoming SI 1427C E2D engine break-in"
+    ],
+    "airframe": [
+      "Cessna 172 SM D972-13 Rev 4 Mar 1 2004 (1996 & on)",
+      "Cessna 172 SM D2065-13 Rev 3 Jul 1 1995 (1969-1976)",
+      "Cessna 172RMM Rev 25 Mar 31 2023 (1977-1986)",
+      "AC 43.13-1B chapter 4",
+      "Skybolt IM SK4172-42 Rev 22 Nov 2016"
+    ],
+    "avionics": [
+      "Garmin G5 MM 190-01112-11 sec 4.2.8",
+      "G5 Battery Capacity Check",
+      "Garmin G5 Installation Manual 8.27",
+      "G1000 Cessna Nav III Line Maintenance Manual",
+      "GFC 500 Autopilot Manual 190-02291-02",
+      "PMA6000B Audio Panel Installation Manual",
+      "Garmin G500 Standby Instrument Installation Manual",
+      "L3 NGT-900 Transponder Manual",
+      "AV17 Mode S Troubleshooting Checklist"
+    ],
+    "regulatory": [
+      "AC 43.13-1B (FAA Advisory Circular — acceptable methods)",
+      "14 CFR Part 43 — Maintenance, Preventive Maintenance, Rebuilding, and Alteration",
+      "14 CFR Part 43 Appendix D — Annual and 100-Hour Inspection Scope",
+      "14 CFR Part 91.409(b) — 100-Hour Inspection Requirements",
+      "14 CFR Part 91.207(d) — ELT Inspection Requirements",
+      "14 CFR Part 91.213 — Inoperative Instruments and Equipment",
+      "14 CFR Part 65.91 — IA Privileges and Limitations"
+    ],
+    "propeller": [
+      "McCauley OM MPC 26-06 rev 6 Jun 17 2022"
+    ],
+    "elt": [
+      "ACK IM/OM E04M REV 1.12 dated 3/12/2022"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+Cockpit UI rebuild first pass
+Changed:
+- client/src/components/CockpitFrame.tsx
+- client/src/screens/DashboardScreen.tsx
+- client/src/screens/WorkspaceScreen.tsx

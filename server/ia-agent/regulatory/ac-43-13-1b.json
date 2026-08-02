@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "document": "AC 43.13-1B",
+  "title": "Acceptable Methods, Techniques, and Practices — Aircraft Inspection and Repair",
+  "source": "FAA Advisory Circular",
+  "faaUrl": "https://www.faa.gov/regulations_policies/advisory_circulars/index.cfm/go/document.information/documentNumber/AC%2043.13-1B",
+  "pdfUrl": "https://www.faa.gov/documentLibrary/media/Advisory_Circular/AC_43.13-1B.pdf",
+  "description": "Primary FAA guidance for acceptable maintenance practices when manufacturer data is unavailable or supplemental. [REDACTED MECHANIC] cites this on nearly every CXO entry.",
+  "jp3Usage": [
+    "General airframe repairs and hardware installation",
+    "Chapter 4 — wiring, sheet metal patches, baffling repairs during 100hr inspections",
+    "Flap indicator ground cleaning",
+    "Cowling fastener and latch work when C172 SM is primary ref"
+  ],
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Wood Structure",
+      "topics": [
+        "wood repair",
+        "plywood",
+        "gluing",
+        "doping"
+      ],
+      "keywords": [
+        "wood",
+        "plywood",
+        "spar"
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Fabric Covering",
+      "topics": [
+        "fabric repair",
+        "doping",
+        "tapes",
+        "patches"
+      ],
+      "keywords": [
+        "fabric",
+        "covering",
+        "dope"
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Fiberglass and Plastics",
+      "topics": [
+        "composite repair",
+        "fiberglass",
+        "plastic windows"
+      ],
+      "keywords": [
+        "fiberglass",
+        "composite",
+        "plastic",
+        "plexiglass"
+      ]
+    },
+    {
+      "number": 4,
+      "title": "Metal Structure, Welding, and Brazing",
+      "topics": [
+        "sheet metal patches",
+        "riveting",
+        "corrosion treatment",
+        "hardware installation",
+        "electrical bonding and grounding",
+        "wiring practices",
+        "baffle crack repair",
+        "nut plate replacement"
+      ],
+      "keywords": [
+        "sheet metal",
+        "patch",
+        "rivet",
+        "corrosion",
+        "ground",
+        "wiring",
+        "wire bundle",
+        "baffle",
+        "nut plate",
+        "fastener",
+        "camloc",
+        "bonding",
+        "harness",
+        "connector",
+        "flap indicator",
+        "cowling",
+        "zip tie",
+        "splice"
+      ],
+      "jp3Citations": "Most frequent [REDACTED MECHANIC] citation — baffling patches, courtesy light panels, wiring behind avionics panel"
+    },
+    {
+      "number": 5,
+      "title": "Nondestructive Inspection",
+      "topics": [
+        "magnetic particle",
+        "dye penetrant",
+        "eddy current",
+        "ultrasonic"
+      ],
+      "keywords": [
+        "ndt",
+        "crack",
+        "inspect",
+        "penetrant",
+        "magnaflux"
+      ]
+    },
+    {
+      "number": 6,
+      "title": "Corrosion, Inspection, and Protection",
+      "topics": [
+        "corrosion removal",
+        "treatment",
+        "prevention",
+        "alodine",
+        "primer"
+      ],
+      "keywords": [
+        "corrosion",
+        "aluminum",
+        "steel",
+        "rust",
+        "alodine",
+        "primer",
+        "treatment"
+      ]
+    },
+    {
+      "number": 7,
+      "title": "Aircraft Hardware, Control Cables, and Turnbuckles",
+      "topics": [
+        "AN hardware",
+        "bolts",
+        "nuts",
+        "safety wire",
+        "control cables",
+        "turnbuckles",
+        "pulleys"
+      ],
+      "keywords": [
+        "hardware",
+        "bolt",
+        "nut",
+        "safety wire",
+        "cable",
+        "turnbuckle",
+        "pulley",
+        "camloc",
+        "screw"
+      ]
+    },
+    {
+      "number": 8,
+      "title": "Aircraft Electrical Systems",
+      "topics": [
+        "wiring standards",
+        "circuit protection",
+        "bonding",
+        "grounding",
+        "connector practices",
+        "circuit breaker sizing"
+      ],
+      "keywords": [
+        "electrical",
+        "wiring",
+        "circuit breaker",
+        "ground",
+        "bonding",
+        "bus",
+        "alternator",
+        "battery",
+        "voltage",
+        "ammeter",
+        "connector",
+        "harness",
+        "avionics bus"
+      ]
+    },
+    {
+      "number": 9,
+      "title": "Aircraft Systems — Landing Gear, Wheels, Brakes, and Tires",
+      "topics": [
+        "wheel bearing repack",
+        "brake service",
+        "tire inflation",
+        "shimmy damper"
+      ],
+      "keywords": [
+        "wheel",
+        "bearing",
+        "brake",
+        "tire",
+        "landing gear",
+        "shimmy",
+        "oleo"
+      ]
+    },
+    {
+      "number": 10,
+      "title": "Aircraft Systems — Propellers",
+      "topics": [
+        "prop dressing",
+        "blade repair limits",
+        "torque",
+        "tracking"
+      ],
+      "keywords": [
+        "propeller",
+        "prop",
+        "nick",
+        "dress",
+        "blade",
+        "torque"
+      ]
+    },
+    {
+      "number": 11,
+      "title": "Aircraft Systems — Airframe (General)",
+      "topics": [
+        "control surface rigging",
+        "door latches",
+        "windows",
+        "seals"
+      ],
+      "keywords": [
+        "door",
+        "latch",
+        "window",
+        "seal",
+        "rigging",
+        "control",
+        "flap"
+      ]
+    },
+    {
+      "number": 12,
+      "title": "Human Factors",
+      "topics": [
+        "maintenance errors",
+        "documentation",
+        "workmanship"
+      ],
+      "keywords": [
+        "human factors",
+        "fatigue",
+        "documentation"
+      ]
+    }
+  ],
+  "commonPractices": [
+    "When OEM manual is primary reference, cite both OEM manual and AC 43.13-1B for general practices",
+    "Inspect before replacing — AC 43.13 supports methodical inspection approach",
+    "Sheet metal patches on baffling: Chapter 4 patch procedures per [REDACTED MECHANIC] 100hr entries",
+    "Wiring behind avionics panel: Chapter 4 and Chapter 8 bonding/grounding practices",
+    "Hardware installation (camlocs, fasteners): Chapter 7 with C172 SM as primary"
+  ]
+}
