@@ -40,9 +40,10 @@ async function getConversationId(): Promise<string> {
   const res = await base44Fetch("/conversations", { method: "POST", body: "{}" });
   if (!res.ok) throw new Error(`Base44 conversations error: ${await res.text()}`);
   const data: any = await res.json();
-  if (!data?.id) throw new Error("Base44 did not return a conversation id");
-  cachedConversationId = data.id;
-  return cachedConversationId;
+  const conversationId = typeof data?.id === "string" && data.id.trim() ? data.id : null;
+  if (!conversationId) throw new Error("Base44 did not return a conversation id");
+  cachedConversationId = conversationId;
+  return conversationId;
 }
 
 export function parseAgentJson<T = Record<string, unknown>>(raw: string): T {

@@ -151,7 +151,7 @@ const RESPONSE_JSON_SCHEMA = `ALWAYS respond with this exact JSON structure:
   "nextStep": "<ONE specific action from approved sources, or stop message if none>",
   "whyThisStep": "<ONE sentence citing which approved source supports this step>",
   "supportingSource": "<Primary manual/logbook/FAA citation for this recommendation>",
-  "system": "<engine|fuel|airframe|avionics|electrical|landing_gear|propeller|vacuum>",
+  "system": "<ATA ## — Title, e.g. ATA 74 — Ignition | ATA 28 — Fuel | ATA 24 — Electrical Power | ATA 32 — Landing Gear | ATA 27 — Flight Controls | ATA 71 — Power Plant | ATA 61 — Propellers | ATA 34 — Navigation | ATA 37 — Vacuum | ATA 20 — Standard Practices — Airframe>",
   "severity": "<info|warning|critical>",
   "sessionComplete": false,
   "stopped": false,
@@ -232,3 +232,5 @@ export function getPalmasCorpusStats() {
     sourceStats: corpus?.stats ?? null,
   };
 }
+
+export { getAtaReferenceStats } from "./references";

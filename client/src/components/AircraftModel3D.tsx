@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
+import { resolveAtaCode, ataChapterByCode } from "@shared/ataChapters";
 
 interface AircraftModel3DProps {
   aircraftType?: string;
@@ -258,12 +259,8 @@ export function AircraftModel3D({ aircraftType = "cessna172", selectedSystem, co
 
     if (!selectedSystem || selectedSystem === "All Systems") return;
 
-    const systemColors: Record<string, number> = {
-      "Fuel System": 0xffab00, "Ignition System": 0x00e676, "Electrical System": 0x00a8ff,
-      "Landing Gear": 0xe8edf5, "Flight Controls": 0x00e5ff,
-      "Engine / Powerplant": 0xff6b35, "Propeller": 0x00a8ff,
-    };
-    const color = systemColors[selectedSystem] || 0x00a8ff;
+    const ata = resolveAtaCode(selectedSystem);
+    const color = (ata && ataChapterByCode(ata)?.color) || 0x00a8ff;
 
     const addOverlay = (geo: THREE.BufferGeometry, pos: [number, number, number]) => {
       const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.55, depthWrite: false });
@@ -277,37 +274,40 @@ export function AircraftModel3D({ aircraftType = "cessna172", selectedSystem, co
       overlayGroup.add(lines);
     };
 
-    if (selectedSystem === "Fuel System") {
+    if (ata === "28") {
       addOverlay(new THREE.BoxGeometry(0.6, 0.15, 1.2), [2.5, 0.0, 0]);
       addOverlay(new THREE.BoxGeometry(0.6, 0.15, 1.2), [-2.5, 0.0, 0]);
       addOverlay(new THREE.SphereGeometry(0.15, 8, 8), [0, 1.5, 0]);
-    } else if (selectedSystem === "Ignition System") {
+    } else if (ata === "74") {
       addOverlay(new THREE.BoxGeometry(0.15, 0.15, 0.15), [0.3, 2.0, 0.3]);
       addOverlay(new THREE.BoxGeometry(0.15, 0.15, 0.15), [-0.3, 2.0, 0.3]);
       addOverlay(new THREE.SphereGeometry(0.08, 8, 8), [0.35, 2.4, 0.2]);
       addOverlay(new THREE.SphereGeometry(0.08, 8, 8), [-0.35, 2.4, 0.2]);
-    } else if (selectedSystem === "Electrical System") {
+    } else if (ata === "24") {
       addOverlay(new THREE.BoxGeometry(0.3, 0.2, 0.2), [0.2, 1.0, -0.3]);
       addOverlay(new THREE.BoxGeometry(0.15, 0.15, 0.15), [0.2, 2.0, 0.2]);
       addOverlay(new THREE.SphereGeometry(0.12, 8, 8), [5.5, 0.1, 0]);
       addOverlay(new THREE.SphereGeometry(0.12, 8, 8), [-5.5, 0.1, 0]);
-    } else if (selectedSystem === "Landing Gear") {
+    } else if (ata === "32") {
       addOverlay(new THREE.CylinderGeometry(0.05, 0.05, 0.7, 8), [0.7, 0.0, -0.7]);
       addOverlay(new THREE.CylinderGeometry(0.05, 0.05, 0.7, 8), [-0.7, 0.0, -0.7]);
       addOverlay(new THREE.TorusGeometry(0.19, 0.08, 8, 16), [0.7, -0.7, -0.7]);
       addOverlay(new THREE.TorusGeometry(0.19, 0.08, 8, 16), [-0.7, -0.7, -0.7]);
-    } else if (selectedSystem === "Flight Controls") {
+    } else if (ata === "27") {
       addOverlay(new THREE.BoxGeometry(1.2, 0.06, 0.22), [3.0, 0.1, 0.4]);
       addOverlay(new THREE.BoxGeometry(1.2, 0.06, 0.22), [-3.0, 0.1, 0.4]);
       addOverlay(new THREE.BoxGeometry(1.2, 0.06, 0.18), [0, -3.0, 0.3]);
       addOverlay(new THREE.BoxGeometry(0.06, 0.8, 0.18), [0, -3.2, 0.8]);
-    } else if (selectedSystem === "Engine / Powerplant") {
+    } else if (ata === "71") {
       addOverlay(new THREE.BoxGeometry(0.6, 0.7, 0.6), [0, 2.2, 0]);
       addOverlay(new THREE.CylinderGeometry(0.04, 0.04, 1.2, 8), [0.3, 1.5, -0.35]);
-    } else if (selectedSystem === "Propeller") {
+    } else if (ata === "61") {
       addOverlay(new THREE.ConeGeometry(0.23, 0.52, 16), [0, 2.78, 0]);
       addOverlay(new THREE.BoxGeometry(0.12, 1.15, 0.06), [0, 3.3, 0]);
       addOverlay(new THREE.BoxGeometry(0.12, 1.15, 0.06), [0, 2.3, 0]);
+    } else if (ata === "34" || ata === "37") {
+      addOverlay(new THREE.SphereGeometry(0.12, 8, 8), [0.4, 2.0, 0.3]);
+      addOverlay(new THREE.BoxGeometry(0.25, 0.15, 0.2), [0, 1.6, -0.2]);
     }
   }, [selectedSystem]);
 

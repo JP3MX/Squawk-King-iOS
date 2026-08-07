@@ -1,52 +1,164 @@
 {
-  "version": 1,
-  "source": "F:\\OneDrive\\...\\References and meanings.docx",
+  "version": 2,
+  "organization": "ATA iSpec 2200 chapter codes",
+  "source": "F:\\OneDrive\\...\\References and meanings.docx + ATA-CHAPTER-LIST.pdf",
   "trainingTier": "reference",
-  "description": "Manual cross-reference list for logbook citations — not diagnostic sequencing",
-  "references": {
-    "engine": [
-      "Champion V6-R Revised Aug 2014 (sparkplug and oil filter SM)",
-      "Lycoming SI1191A Sept 1998",
-      "Lycoming SI1042AH Apr 2020 (cylinder compression test)",
-      "Lycoming SB480F May 2017 (approved spark plugs)",
-      "Lycoming O/M 60294-7 dated 7/1/2011",
-      "Lycoming Overhaul Manual",
-      "Lycoming SI 1324C May 2009",
-      "Lycoming SI 1427C (crank shaft oil seals)",
-      "Lycoming SI 1427C E2D engine break-in"
-    ],
-    "airframe": [
-      "Cessna 172 SM D972-13 Rev 4 Mar 1 2004 (1996 & on)",
-      "Cessna 172 SM D2065-13 Rev 3 Jul 1 1995 (1969-1976)",
-      "Cessna 172RMM Rev 25 Mar 31 2023 (1977-1986)",
-      "AC 43.13-1B chapter 4",
-      "Skybolt IM SK4172-42 Rev 22 Nov 2016"
-    ],
-    "avionics": [
-      "Garmin G5 MM 190-01112-11 sec 4.2.8",
-      "G5 Battery Capacity Check",
-      "Garmin G5 Installation Manual 8.27",
-      "G1000 Cessna Nav III Line Maintenance Manual",
-      "GFC 500 Autopilot Manual 190-02291-02",
-      "PMA6000B Audio Panel Installation Manual",
-      "Garmin G500 Standby Instrument Installation Manual",
-      "L3 NGT-900 Transponder Manual",
-      "AV17 Mode S Troubleshooting Checklist"
-    ],
-    "regulatory": [
-      "AC 43.13-1B (FAA Advisory Circular — acceptable methods)",
-      "14 CFR Part 43 — Maintenance, Preventive Maintenance, Rebuilding, and Alteration",
-      "14 CFR Part 43 Appendix D — Annual and 100-Hour Inspection Scope",
-      "14 CFR Part 91.409(b) — 100-Hour Inspection Requirements",
-      "14 CFR Part 91.207(d) — ELT Inspection Requirements",
-      "14 CFR Part 91.213 — Inoperative Instruments and Equipment",
-      "14 CFR Part 65.91 — IA Privileges and Limitations"
-    ],
-    "propeller": [
-      "McCauley OM MPC 26-06 rev 6 Jun 17 2022"
-    ],
-    "elt": [
-      "ACK IM/OM E04M REV 1.12 dated 3/12/2022"
-    ]
+  "description": "Manual cross-reference list organized by ATA chapter for logbook citations and diagnostic source lookup — not diagnostic sequencing",
+  "chapters": {
+    "05": {
+      "ata": "05",
+      "title": "Time Limits / Maintenance Checks",
+      "references": [
+        "14 CFR Part 43 Appendix D — Annual and 100-Hour Inspection Scope",
+        "14 CFR Part 91.409(b) — 100-Hour Inspection Requirements",
+        "14 CFR Part 91.207(d) — ELT Inspection Requirements"
+      ]
+    },
+    "20": {
+      "ata": "20",
+      "title": "Standard Practices — Airframe",
+      "references": [
+        "Cessna 172 SM D972-13 Rev 4 Mar 1 2004 (1996 & on)",
+        "Cessna 172 SM D2065-13 Rev 3 Jul 1 1995 (1969-1976)",
+        "Cessna 172RMM Rev 25 Mar 31 2023 (1977-1986)",
+        "AC 43.13-1B chapter 4",
+        "Skybolt IM SK4172-42 Rev 22 Nov 2016"
+      ]
+    },
+    "22": {
+      "ata": "22",
+      "title": "Auto Flight",
+      "references": [
+        "GFC 500 Autopilot Manual 190-02291-02"
+      ]
+    },
+    "23": {
+      "ata": "23",
+      "title": "Communications",
+      "references": [
+        "PMA6000B Audio Panel Installation Manual"
+      ]
+    },
+    "24": {
+      "ata": "24",
+      "title": "Electrical Power",
+      "references": [
+        "AC 43.13-1B chapter 8 (electrical)",
+        "AC 43.13-1B chapter 11 (electrical systems)"
+      ]
+    },
+    "25": {
+      "ata": "25",
+      "title": "Equipment / Furnishings",
+      "references": [
+        "ACK IM/OM E04M REV 1.12 dated 3/12/2022"
+      ]
+    },
+    "28": {
+      "ata": "28",
+      "title": "Fuel",
+      "references": [
+        "Cessna 172 SM fuel system sections (D972-13 / D2065-13 / 172RMM as applicable)"
+      ]
+    },
+    "31": {
+      "ata": "31",
+      "title": "Indicating / Recording Systems",
+      "references": [
+        "Garmin G5 MM 190-01112-11 sec 4.2.8",
+        "G5 Battery Capacity Check",
+        "Garmin G5 Installation Manual 8.27",
+        "Garmin G500 Standby Instrument Installation Manual"
+      ]
+    },
+    "32": {
+      "ata": "32",
+      "title": "Landing Gear",
+      "references": [
+        "Parker Cleveland wheels and brakes IPC",
+        "PIPER Landing Gear AD2005-13-16"
+      ]
+    },
+    "34": {
+      "ata": "34",
+      "title": "Navigation",
+      "references": [
+        "G1000 Cessna Nav III Line Maintenance Manual",
+        "L3 NGT-900 Transponder Manual",
+        "AV17 Mode S Troubleshooting Checklist"
+      ]
+    },
+    "51": {
+      "ata": "51",
+      "title": "Standard Practices — Structures",
+      "references": [
+        "AC 43.13-1B chapter 4 (metal structure repairs)"
+      ]
+    },
+    "61": {
+      "ata": "61",
+      "title": "Propellers",
+      "references": [
+        "McCauley OM MPC 26-06 rev 6 Jun 17 2022",
+        "ARI-Hartzell Prop Owners Manual"
+      ]
+    },
+    "71": {
+      "ata": "71",
+      "title": "Power Plant",
+      "references": [
+        "Lycoming O/M 60294-7 dated 7/1/2011",
+        "Lycoming Operator's Manual (model-specific)"
+      ]
+    },
+    "72": {
+      "ata": "72",
+      "title": "Engine",
+      "references": [
+        "Lycoming Overhaul Manual",
+        "Lycoming SI1191A Sept 1998",
+        "Lycoming SI1042AH Apr 2020 (cylinder compression test)",
+        "Lycoming SI 1324C May 2009",
+        "Lycoming SI 1427C (crank shaft oil seals)",
+        "Lycoming SI 1427C E2D engine break-in",
+        "Lycoming Service Instruction No. 1068A (master)"
+      ]
+    },
+    "74": {
+      "ata": "74",
+      "title": "Ignition",
+      "references": [
+        "Champion V6-R Revised Aug 2014 (sparkplug and oil filter SM)",
+        "Lycoming SB480F May 2017 (approved spark plugs)",
+        "Bendix S20/S200 Mag O-H manual"
+      ]
+    },
+    "79": {
+      "ata": "79",
+      "title": "Oil",
+      "references": [
+        "Champion V6-R Revised Aug 2014 (oil filter section)",
+        "Lycoming O/M oil system sections (model-specific)"
+      ]
+    },
+    "REG": {
+      "ata": "REG",
+      "title": "Regulatory / Airworthiness",
+      "references": [
+        "AC 43.13-1B (FAA Advisory Circular — acceptable methods)",
+        "14 CFR Part 43 — Maintenance, Preventive Maintenance, Rebuilding, and Alteration",
+        "14 CFR Part 91.213 — Inoperative Instruments and Equipment",
+        "14 CFR Part 65.91 — IA Privileges and Limitations"
+      ]
+    }
+  },
+  "legacyCategories": {
+    "note": "Legacy category keys retained for migration; prefer ATA chapters above",
+    "engine": ["72", "74", "79", "71"],
+    "airframe": ["20", "05", "51", "28", "32"],
+    "avionics": ["22", "23", "31", "34"],
+    "propeller": ["61"],
+    "elt": ["25"],
+    "regulatory": ["REG", "05"]
   }
 }

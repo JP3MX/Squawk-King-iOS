@@ -4,8 +4,7 @@ import { DS } from "@/lib/ds";
 import Cessna3D from "@/components/Cessna3D";
 import { resolveAircraftModelKey } from "@/lib/aircraftModels";
 import { CockpitFrame } from "@/components/CockpitFrame";
-
-const SYSTEMS = ["Fuel System","Ignition System","Electrical System","Landing Gear","Flight Controls","Engine / Powerplant","Propeller","Pitot-Static","Vacuum / Gyros"];
+import { ATA_SYSTEMS } from "@shared/ataChapters";
 
 export function WorkspaceScreen() {
   const { push } = useScreenStack();
@@ -14,7 +13,7 @@ export function WorkspaceScreen() {
   const type = selectedAircraftType || "AIRCRAFT NOT SELECTED";
 
   return (
-    <CockpitFrame title={`${tail} · SYSTEM VIEW`} subtitle={type} status={selectedSystem ? "SYSTEM ISOLATED" : "AIRFRAME ONLINE"}
+    <CockpitFrame title={`${tail} · ATA SYSTEM VIEW`} subtitle={type} status={selectedSystem ? "ATA CHAPTER ISOLATED" : "AIRFRAME ONLINE"}
       footer={<SystemPanel active={selectedSystem} onSelect={setSelectedSystem} onDiagnose={() => push("troubleshoot")} onLogbook={() => push("logbook")} />}
     >
       <div className="workspace-display">
@@ -33,10 +32,20 @@ export function WorkspaceScreen() {
 
 function SystemPanel({ active, onSelect, onDiagnose, onLogbook }: { active: string | null; onSelect: (system: string | null) => void; onDiagnose: () => void; onLogbook: () => void }) {
   return <div className="system-panel">
-    <div className="system-strip">{SYSTEMS.map((system, index) => <button key={system} className={active===system?"system-chip active":"system-chip"} onClick={() => onSelect(active===system?null:system)}><b>{String(index+1).padStart(2,"0")}</b><span>{system.replace(" System","")}</span></button>)}</div>
+    <div className="system-strip">{ATA_SYSTEMS.map((chapter) => (
+      <button
+        key={chapter.code}
+        className={active === chapter.label ? "system-chip active" : "system-chip"}
+        onClick={() => onSelect(active === chapter.label ? null : chapter.label)}
+        title={chapter.label}
+      >
+        <b>ATA {chapter.code}</b>
+        <span>{chapter.title}</span>
+      </button>
+    ))}</div>
     <div className="system-actions"><button onClick={onDiagnose}>START DIAGNOSIS</button><button onClick={onLogbook}>LOGBOOK ENTRY</button></div>
     <style>{`
-      .system-panel{padding:11px}.system-strip{display:flex;gap:7px;overflow-x:auto;padding-bottom:9px;scrollbar-width:none}.system-chip{min-width:92px;height:48px;padding:5px 7px;border:1px solid #2b3d47;border-radius:4px;background:linear-gradient(#18262e,#071014);color:#9baab3;cursor:pointer;text-align:left}.system-chip.active{border-color:#c3942e;color:#f1c75a;box-shadow:inset 0 0 18px rgba(210,157,40,.17)}.system-chip b{display:block;font:7px ${DS.fontMono};color:#617987}.system-chip span{display:block;margin-top:5px;font:9px ${DS.fontDisplay};white-space:nowrap}.system-actions{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}.system-actions button{height:43px;border-radius:4px;border:1px solid #9b7427;background:linear-gradient(#82601d,#2f2108);color:#ffe29a;font:10px ${DS.fontDisplay};letter-spacing:.08em;cursor:pointer}.system-actions button+button{border-color:#33454f;background:linear-gradient(#17272f,#071014);color:#b7c7cf}@media(max-width:520px){.system-actions{grid-template-columns:1fr}}
+      .system-panel{padding:11px}.system-strip{display:flex;gap:7px;overflow-x:auto;padding-bottom:9px;scrollbar-width:none}.system-chip{min-width:96px;height:48px;padding:5px 7px;border:1px solid #2b3d47;border-radius:4px;background:linear-gradient(#18262e,#071014);color:#9baab3;cursor:pointer;text-align:left}.system-chip.active{border-color:#c3942e;color:#f1c75a;box-shadow:inset 0 0 18px rgba(210,157,40,.17)}.system-chip b{display:block;font:7px ${DS.fontMono};color:#617987;letter-spacing:.06em}.system-chip span{display:block;margin-top:5px;font:9px ${DS.fontDisplay};white-space:nowrap}.system-actions{display:grid;grid-template-columns:1.5fr 1fr;gap:8px}.system-actions button{height:43px;border-radius:4px;border:1px solid #9b7427;background:linear-gradient(#82601d,#2f2108);color:#ffe29a;font:10px ${DS.fontDisplay};letter-spacing:.08em;cursor:pointer}.system-actions button+button{border-color:#33454f;background:linear-gradient(#17272f,#071014);color:#b7c7cf}@media(max-width:520px){.system-actions{grid-template-columns:1fr}}
     `}</style>
   </div>;
 }

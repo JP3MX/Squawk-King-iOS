@@ -19,6 +19,7 @@
 import { useEffect, useRef, useState, useCallback } from "react";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { resolveAtaCode, ataChapterByCode } from "@shared/ataChapters";
 
 // Static asset imports — Vite bundles these correctly
 import piperGlb       from "@assets/models/piper_pa28.glb";
@@ -404,13 +405,8 @@ export default function Cessna3D({
     while (overlayGroup.children.length > 0) overlayGroup.remove(overlayGroup.children[0]);
     if (!selectedSystem || selectedSystem === "All Systems") return;
 
-    const systemColors: Record<string, number> = {
-      "Fuel System": 0xffab00, "Ignition System": 0x00e676, "Electrical System": 0x00a8ff,
-      "Landing Gear": 0xe8edf5, "Flight Controls": 0x00e5ff,
-      "Engine / Powerplant": 0xff6b35, "Propeller": 0x00a8ff,
-      "Pitot-Static": 0x7ec8f0, "Vacuum / Gyros": 0xa855f7,
-    };
-    const color = systemColors[selectedSystem] || 0x00a8ff;
+    const ata = resolveAtaCode(selectedSystem);
+    const color = (ata && ataChapterByCode(ata)?.color) || 0x00a8ff;
     const addOverlay = (geo: THREE.BufferGeometry, pos: [number, number, number], scale = 1) => {
       const mat = new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.55, depthWrite: false });
       const mesh = new THREE.Mesh(geo, mat);
@@ -419,26 +415,36 @@ export default function Cessna3D({
     };
 
     const s = activeAircraft === "radial" ? 0.35 : 1;
-    if (selectedSystem === "Fuel System") {
+    // ATA 28 Fuel | legacy "Fuel System"
+    if (ata === "28") {
       addOverlay(new THREE.BoxGeometry(0.6, 0.15, 1.2), [1.2, -0.1, 0], s);
       addOverlay(new THREE.BoxGeometry(0.6, 0.15, 1.2), [-1.2, -0.1, 0], s);
       addOverlay(new THREE.SphereGeometry(0.15, 8, 8), [0, 0.4, 0.2], s);
-    } else if (selectedSystem === "Ignition System" || selectedSystem === "Engine / Powerplant") {
+    // ATA 74 Ignition | ATA 71 Power Plant
+    } else if (ata === "74" || ata === "71") {
       addOverlay(new THREE.BoxGeometry(0.5, 0.5, 0.5), [0, 0.2, 0.3], s);
       addOverlay(new THREE.SphereGeometry(0.1, 8, 8), [0.2, 0.35, 0.25], s);
       addOverlay(new THREE.SphereGeometry(0.1, 8, 8), [-0.2, 0.35, 0.25], s);
-    } else if (selectedSystem === "Electrical System") {
+    // ATA 24 Electrical Power
+    } else if (ata === "24") {
       addOverlay(new THREE.BoxGeometry(0.25, 0.2, 0.2), [0.15, 0.1, -0.15], s);
       addOverlay(new THREE.SphereGeometry(0.1, 8, 8), [1.8, 0, 0], s);
       addOverlay(new THREE.SphereGeometry(0.1, 8, 8), [-1.8, 0, 0], s);
-    } else if (selectedSystem === "Landing Gear") {
+    // ATA 32 Landing Gear
+    } else if (ata === "32") {
       addOverlay(new THREE.CylinderGeometry(0.05, 0.05, 0.5, 8), [0.5, -0.35, -0.3], s);
       addOverlay(new THREE.CylinderGeometry(0.05, 0.05, 0.5, 8), [-0.5, -0.35, -0.3], s);
-    } else if (selectedSystem === "Propeller") {
+    // ATA 61 Propellers
+    } else if (ata === "61") {
       addOverlay(new THREE.ConeGeometry(0.2, 0.4, 16), [0, 0.55, 0.35], s);
-    } else if (selectedSystem === "Flight Controls") {
+    // ATA 27 Flight Controls
+    } else if (ata === "27") {
       addOverlay(new THREE.BoxGeometry(0.8, 0.05, 0.15), [1.0, 0, 0.2], s);
       addOverlay(new THREE.BoxGeometry(0.8, 0.05, 0.15), [-1.0, 0, 0.2], s);
+    // ATA 34 Navigation (pitot-static) | ATA 37 Vacuum
+    } else if (ata === "34" || ata === "37") {
+      addOverlay(new THREE.SphereGeometry(0.12, 8, 8), [0.3, 0.45, 0.1], s);
+      addOverlay(new THREE.BoxGeometry(0.2, 0.12, 0.15), [0, 0.35, -0.1], s);
     }
   }, [selectedSystem, activeAircraft]);
 

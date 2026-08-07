@@ -1,28 +1,34 @@
 SQUAWK KING IA — MASTER COPY (LOCAL SOURCE OF TRUTH)
 ====================================================
-Location:  C:\Users\Joepa\Desktop\SquawkKingIA_MASTER
-Build:     jp3-palmas-only-2026-07-02-v1.0.5
-Version:   1.0.5
-Live URL:  https://squawk.jp3aviation.com (Railway → migrating to Render)
+Location:  F:\OneDrive\Desktop\Aviation App Enpire Files\!S-King-cockpit-build-zip\S-King-handoff-main
+Build:     jp3-palmas-ata-directives-2026-08-07-v1.0.7
+Version:   1.0.7
+GitHub:    https://github.com/JP3MX/S-King-handoff  (branch main)
+Live URL:  https://squawk.jp3aviation.com (Render / Railway)
 
-THIS IS YOUR ONLY LOCAL MASTER
-------------------------------
-Keep this folder on your Desktop. All app changes start here.
-Do not edit stale copies in Downloads or jp3aviation-handoff-extracted elsewhere.
+THIS IS YOUR ONLY LOCAL MASTER ON THIS PC
+-----------------------------------------
+Keep the app only under Aviation App Enpire Files (this folder).
+All app changes start here. Do not re-extract zips or keep Desktop duplicates.
+
+Consolidated: 2026-08-07
+  • ATA iSpec 2200 system/reference organization
+  • ia-directives.json v1.1.0 (Immediate Action + ATA merge)
+  • reference-refs.json v2 (ATA chapters)
+  • Cockpit UI + session cookie fix
+  • base44 conversation-id + MaintenanceDisclaimer style props (from 8-2-26-fixed)
+  • archive/source-data/JoePalmasLogbooks.csv
+  • archive/legacy-server/ (optional old extract modules; not active)
 
 SINGLE CLOUD COPY
 -----------------
 GitHub (private):  https://github.com/JP3MX/jp3aviation  branch main
 Render deploys from that repo via render.yaml in this folder.
 
-Note: GitHub may be behind this Desktop master until you run a full sync push.
-Production v1.0.5 (Joe Palmas brain) was last deployed via Railway CLI from the
-handoff folder — this Desktop master is that same codebase.
-
 WHAT'S INCLUDED
 ---------------
 - Full app source (client, server, shared)
-- IA brain: server/ia-agent/ (jp3-palmas-corpus.json, manuals, regulatory)
+- IA brain: server/ia-agent/ (jp3-palmas-corpus.json, manuals, regulatory, ATA refs)
 - Deploy configs: render.yaml, railway.toml, nixpacks.toml
 - CI: .github/workflows/visual-regression.yml
 - Scripts: script/ (extraction, scrub, build)
@@ -37,7 +43,7 @@ EXCLUDED (rebuild locally)
 
 QUICK START (LOCAL)
 -------------------
-1. cd C:\Users\Joepa\Desktop\SquawkKingIA_MASTER
+1. cd "F:\OneDrive\Desktop\Aviation App Enpire Files\!S-King-cockpit-build-zip\S-King-handoff-main"
 2. copy .env.example .env
 3. npm install
 4. npm run build
@@ -47,20 +53,25 @@ QUICK START (LOCAL)
 DEPLOY
 ------
 Render:  Dashboard → Blueprint → JP3MX/jp3aviation (uses render.yaml)
-Railway: railway up from this folder (legacy; moving to Render)
+Railway: railway up from this folder (legacy)
 
 WHO TO USE FOR CHANGES
 ----------------------
-Cursor / Grok agent — edit code, build, deploy, push GitHub (tell it to use THIS folder)
-Perplexity — research and planning only (cannot edit files or deploy)
+Grok / Cursor agent — edit code, build, deploy, push GitHub (THIS folder only)
+Perplexity — research and planning only
 
-STALE COPIES (DO NOT USE)
--------------------------
+COLD BACKUPS (zip only — do not develop from extracts)
+------------------------------------------------------
+- IMMEDIATE ACTION FILES\!S-King-8-2-26-fixed.zip
+- IMMEDIATE ACTION FILES\S-King-cockpit-rebuild-claude-fixed.zip
+- Desktop\SquawkKingIA_MASTER_v1.0.5.zip (historical)
+
+STALE COPIES (REMOVED OR DO NOT USE)
+------------------------------------
+- C:\Users\Joepa\Desktop\SquawkKingIA_MASTER  (replaced by this master)
 - C:\Users\Joepa\jp3aviation-handoff-extracted
-- C:\Users\Joepa\jp3aviation-github-push
-- C:\Users\Joepa\Downloads\SquawkKingIA_MASTER_BACKUP_2026-07-03
-- C:\Users\Joepa\Downloads\jp3aviation-handoff-unzip
-- C:\Users\Joepa\Downloads\jp3aviation-main-unzip
-- C:\Users\Joepa\Desktop\jp3aviation-handoff-slim.zip
+- Aviation App Enpire Files\S-King-handoff-main (duplicate without ATA)
+- IMMEDIATE ACTION FILES extracted app trees (use zip cold backups)
+- jp3aviation-main-unzip / jp3aviation-handoff-unzip
 
-Created: 2026-07-03
+Updated: 2026-08-07

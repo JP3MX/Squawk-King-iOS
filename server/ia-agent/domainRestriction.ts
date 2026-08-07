@@ -142,7 +142,7 @@ export function buildOutOfDomainResponse(mode: IASessionMode = "squawk") {
     likelyCause: OUT_OF_DOMAIN_RESPONSE,
     nextStep: OUT_OF_DOMAIN_RESPONSE,
     whyThisStep: DOMAIN_RESTRICTION_POLICY.split("\n")[1]?.replace(/^- /, "") ?? OUT_OF_DOMAIN_RESPONSE,
-    system: "airframe",
+    system: "ATA 20 — Standard Practices — Airframe",
     severity: "info" as const,
     sessionComplete: false,
     supportingSource: "",

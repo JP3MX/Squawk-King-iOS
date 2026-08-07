@@ -1,0 +1,41 @@
+Squawk King IA consolidation — 2026-08-07
+==========================================
+
+ONE LIVE MASTER
+  F:\OneDrive\Desktop\Aviation App Enpire Files\!S-King-cockpit-build-zip\S-King-handoff-main
+  Desktop junction: C:\Users\Joepa\Desktop\SquawkKingIA
+  Version: 1.0.7
+  Build: jp3-palmas-ata-directives-2026-08-07-v1.0.7
+
+MERGED INTO MASTER
+  • ATA chapter system (shared/ataChapters.ts, references.ts, refs v2)
+  • ia-directives.json v1.1.0 (Immediate Action + ATA)
+  • base44.ts conversation-id guard (from !S-King-8-2-26-fixed)
+  • MaintenanceDisclaimer style prop (from !S-King-8-2-26-fixed)
+  • archive/source-data/JoePalmasLogbooks.csv (from Desktop SquawkKingIA_MASTER)
+  • archive/legacy-server/{mobilePartner,troubleshootAnalyze}.ts
+  • archive/optional-from-github-push/ plan gates, UpgradeGate, visual-regression scripts
+  • server/ia-agent/training/jp3-techniques-corpus.json (from github-push; not primary brain)
+  • AEROFIX_API_KEY key line into .env (from old Desktop master)
+
+DELETED DUPLICATE EXTRACTS
+  • Aviation App Enpire Files\S-King-handoff-main
+  • IMMEDIATE ACTION FILES\S-King-cockpit-rebuild-claude-fixed\
+  • C:\Users\Joepa\Desktop\SquawkKingIA_MASTER
+  • C:\Users\Joepa\jp3aviation-handoff-extracted
+  • C:\Users\Joepa\jp3aviation-github-push
+  • Aviation App Enpire Files\jp3aviation-main-unzip
+  • Aviation App Enpire Files\jp3aviation-handoff-unzip
+
+LOCKED EMPTY SHELL (delete when Explorer/OneDrive unlocks)
+  • IMMEDIATE ACTION FILES\!S-King-8-2-26-fixed\  (contents emptied; zip backup kept)
+
+KEPT AS COLD ZIP BACKUPS (do not develop from these)
+  • IMMEDIATE ACTION FILES\!S-King-8-2-26-fixed.zip
+  • IMMEDIATE ACTION FILES\S-King-cockpit-rebuild-claude-fixed.zip
+  • Desktop\SquawkKingIA_MASTER_v1.0.5.zip
+
+NOT APP SOURCE (left alone)
+  • Joes Developer Files\API Secret Keys Squawk King
+  • Squawk King Master app files (docs/images/database pack)
+  • IMMEDIATE ACTION FILES\ia-directives.json (synced to v1.1.0)

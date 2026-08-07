@@ -36,7 +36,7 @@ export function DashboardScreen() {
         </div>
         <div className="hud-readouts">
           <div><small>STATUS</small><strong>READY</strong></div>
-          <div><small>SYSTEMS</small><strong>09 ONLINE</strong></div>
+          <div><small>ATA CHS</small><strong>09 ONLINE</strong></div>
           <div><small>MODEL</small><strong>{type}</strong></div>
         </div>
       </button>
@@ -55,8 +55,8 @@ export function DashboardScreen() {
 
 function CommandDeck({ onNavigate }: { onNavigate: (screen: any) => void }) {
   const commands = [
-    ["DIAGNOSE", "IA GUIDED TROUBLESHOOTING", "troubleshoot", true],
-    ["AIRCRAFT", "3D SYSTEM WORKSPACE", "workspace", false],
+    ["DIAGNOSE", "IA GUIDED · ATA CHAPTERS", "troubleshoot", true],
+    ["AIRCRAFT", "3D ATA SYSTEM WORKSPACE", "workspace", false],
     ["LOGBOOK", "CREATE MAINTENANCE ENTRY", "logbook", false],
     ["FLEET", "SELECT OR ADD AIRCRAFT", "aircraft_browser", false],
   ] as const;

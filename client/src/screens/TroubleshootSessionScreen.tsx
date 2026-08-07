@@ -111,7 +111,7 @@ export function TroubleshootSessionScreen() {
         aircraftType: aircraftType || "Unknown",
         aircraftId: aircraftId ?? null,
         symptom: symptom || "",
-        system: current?.system || "airframe",
+        system: current?.system || "ATA 20 — Standard Practices — Airframe",
         diagnosis: current?.likelyCause || "",
         resolution: JSON.stringify({ log: history, resolution: current?.resolution ?? null }),
         severity: current?.severity || "info",

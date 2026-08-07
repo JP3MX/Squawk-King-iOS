@@ -15,6 +15,7 @@ import {
   type ApprovedSource,
   type CorpusSearchResult,
 } from "./corpusAuthority";
+import { detectAtaSystem } from "@shared/ataChapters";
 import { assessDomainScope, buildOutOfDomainResponse } from "./domainRestriction";
 
 export interface LocalAnalyzeInput {
@@ -50,29 +51,9 @@ export function isLocalBrainEnabled(): boolean {
   return process.env.IA_USE_LOCAL_BRAIN === "1" || process.env.IA_USE_LOCAL_BRAIN === "true";
 }
 
-const SYSTEM_KEYWORDS: Record<string, string[]> = {
-  engine: ["engine", "rough", "oil", "rpm", "mag", "magneto", "ignition", "cylinder", "carb", "mixture", "start", "idle", "compression", "cht", "egt"],
-  fuel: ["fuel", "carb", "mixture", "leak", "smell", "vapor"],
-  electrical: ["alternator", "battery", "ammeter", "voltage", "charging", "bus", "circuit"],
-  avionics: ["radio", "com", "nav", "gps", "garmin", "transponder", "mic", "audio", "autopilot", "ads-b", "pfd", "mfd"],
-  landing_gear: ["gear", "wheel", "brake", "shimmy", "oleo", "strut"],
-  propeller: ["prop", "propeller", "nick", "governor", "gov"],
-  vacuum: ["suction", "vacuum", "gyro", "attitude"],
-  airframe: ["airframe", "flap", "door", "cowling", "light", "cabin", "vent", "annual", "100 hour", "inspection"],
-};
-
+/** Detect system using ATA iSpec 2200 chapter codes (e.g. "ATA 74 — Ignition") */
 function detectSystem(symptom: string): string {
-  const sym = symptom.toLowerCase();
-  let best = "airframe";
-  let bestScore = 0;
-  for (const [system, words] of Object.entries(SYSTEM_KEYWORDS)) {
-    const score = words.filter(w => sym.includes(w)).length;
-    if (score > bestScore) {
-      bestScore = score;
-      best = system;
-    }
-  }
-  return best;
+  return detectAtaSystem(symptom).label;
 }
 
 function detectSeverity(symptom: string): "info" | "warning" | "critical" {

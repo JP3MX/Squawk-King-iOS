@@ -1,26 +1,30 @@
+import type { CSSProperties } from "react";
 import { Shield } from "lucide-react";
 import { DOMAIN_RESTRICTION_SUMMARY, MAINTENANCE_DISCLAIMER } from "@shared/constants";
 
 type MaintenanceDisclaimerProps = {
   compact?: boolean;
   className?: string;
+  style?: CSSProperties;
 };
 
-export default function MaintenanceDisclaimer({ compact = false, className }: MaintenanceDisclaimerProps) {
+export default function MaintenanceDisclaimer({ compact = false, className, style }: MaintenanceDisclaimerProps) {
+  const baseStyle: CSSProperties = {
+    display: "flex",
+    alignItems: "flex-start",
+    gap: compact ? 6 : 8,
+    padding: compact ? "8px 10px" : "10px 12px",
+    borderRadius: 6,
+    background: "rgba(255,255,255,0.03)",
+    border: "1px solid rgba(255,255,255,0.08)",
+  };
+
   return (
     <div
       className={className}
       role="note"
       aria-label="Maintenance assistance disclaimer"
-      style={{
-        display: "flex",
-        alignItems: "flex-start",
-        gap: compact ? 6 : 8,
-        padding: compact ? "8px 10px" : "10px 12px",
-        borderRadius: 6,
-        background: "rgba(255,255,255,0.03)",
-        border: "1px solid rgba(255,255,255,0.08)",
-      }}
+      style={{ ...baseStyle, ...style }}
     >
       <Shield
         size={compact ? 12 : 14}

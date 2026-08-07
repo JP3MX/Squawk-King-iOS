@@ -18,6 +18,7 @@ import {
   buildOutOfDomainResponse,
   getDirectivesStatus,
   getPalmasCorpusStats,
+  getAtaReferenceStats,
   searchApprovedSources,
   buildCorpusStopResponse,
   detectSessionMode,
@@ -133,6 +134,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         manuals: getManualsStats(),
         regulatory: getRegulatoryStats(),
         directives: getDirectivesStatus(),
+        ataReferences: getAtaReferenceStats(),
       },
     });
   });
@@ -389,7 +391,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
       likelyCause: msg,
       nextStep: "Add BASE44_API_KEY (Agent JP) to the server environment to enable guided AI diagnosis.",
       whyThisStep: "AI analysis is unavailable without an API key.",
-      system: "airframe",
+      system: "ATA 20 — Standard Practices — Airframe",
       severity: "info" as const,
       sessionComplete: false,
     });
@@ -565,7 +567,7 @@ Respond ONLY as valid JSON:
   "firstChecks": ["Check from approved source 1", "Check 2", "Check 3"],
   "nextStep": "One action from approved sources",
   "severity": "info or warning or critical",
-  "system": "engine or airframe or fuel or avionics or propeller or landing_gear or electrical",
+  "system": "ATA ## — Title (e.g. ATA 74 — Ignition, ATA 28 — Fuel, ATA 71 — Power Plant)",
   "references": ["citation 1", "citation 2"],
   "logbookNote": "Short logbook entry citing approved sources",
   "stopped": false

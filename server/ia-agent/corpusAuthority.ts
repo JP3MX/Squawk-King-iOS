@@ -6,8 +6,10 @@ import {
   type IASessionMode,
   type RankedPalmasCase,
 } from "./agent";
+import { detectAtaSystem } from "@shared/ataChapters";
 import { getRankedManualSources, type RankedManualSource } from "./manuals";
 import { getRankedRegulatorySources, type RankedRegulatorySource } from "./regulatory";
+import { getRankedAtaReferences, type RankedAtaReference } from "./references";
 
 export type ApprovedSourceType =
   | "logbook"
@@ -117,7 +119,18 @@ function regulatoryToSource(r: RankedRegulatorySource): ApprovedSource {
   };
 }
 
-/** Search Joe Palmas corpus + manuals + FAA guidance — corpus is the authority */
+function ataReferenceToSource(r: RankedAtaReference): ApprovedSource {
+  const isReg = r.ata === "REG";
+  return {
+    type: isReg ? "faa_guidance" : "manual",
+    citation: `${r.label}: ${r.citation}`,
+    // Include chapter title + document name so query keyword filtering can retain chapter hits
+    excerpt: `ATA chapter ${r.ata} ${r.title}. Reference document: ${r.citation}. Use this approved citation when work falls under ${r.label}.`,
+    score: Math.max(r.score, MIN_MANUAL_SCORE),
+  };
+}
+
+/** Search Joe Palmas corpus + manuals + FAA guidance + ATA reference catalog — corpus is the authority */
 export function searchApprovedSources(
   symptom: string,
   aircraftType?: string,
@@ -126,6 +139,7 @@ export function searchApprovedSources(
   const query = symptom.trim();
   const sessionMode = mode ?? detectSessionMode(query);
   const sources: ApprovedSource[] = [];
+  const detectedAta = detectAtaSystem(query).code;
 
   for (const c of rankPalmasCases(query, aircraftType, 3, sessionMode)) {
     if (c.score >= MIN_LOGBOOK_SCORE) sources.push(logbookToSource(c, sessionMode));
@@ -139,7 +153,21 @@ export function searchApprovedSources(
     if (r.score >= MIN_REGULATORY_SCORE) sources.push(regulatoryToSource(r));
   }
 
-  const filtered = filterSourcesByQuery(query, sources).sort((a, b) => b.score - a.score);
+  const ataSources: ApprovedSource[] = [];
+  for (const r of getRankedAtaReferences(query, 4, detectedAta)) {
+    if (r.score >= 2) ataSources.push(ataReferenceToSource(r));
+  }
+  sources.push(...ataSources);
+
+  // ATA catalog hits are pre-ranked by chapter match — keep them even when generic
+  // keyword filters would drop sparse document titles (e.g. "SB480F" vs "mag drop").
+  const filtered = [
+    ...filterSourcesByQuery(
+      query,
+      sources.filter(s => !ataSources.includes(s)),
+    ),
+    ...ataSources,
+  ].sort((a, b) => b.score - a.score);
 
   return {
     mode: sessionMode,
@@ -204,7 +232,7 @@ export function buildCorpusStopResponse(mode: IASessionMode) {
     nextStep:
       "Stop — do not proceed on guesswork. Add tail number, aircraft type, and a more specific squawk or inspection item, then consult the OEM maintenance manual and applicable AD/SB directly.",
     whyThisStep: CORPUS_UNAVAILABLE_MESSAGE,
-    system: "airframe",
+    system: "ATA 20 — Standard Practices — Airframe",
     severity: "warning" as const,
     sessionComplete: false,
     supportingSource: "",

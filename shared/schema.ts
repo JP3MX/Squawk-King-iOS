@@ -27,7 +27,7 @@ export const aircraftSessions = sqliteTable("aircraft_sessions", {
 export const diagnosticLogs = sqliteTable("diagnostic_logs", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   sessionId: integer("session_id").notNull(),
-  system: text("system").notNull(), // airframe | engine | fuel | avionics
+  system: text("system").notNull(), // ATA ## — Title (e.g. ATA 74 — Ignition)
   severity: text("severity").notNull().default("info"), // info | warning | critical
   message: text("message").notNull(),
   timestamp: text("timestamp").notNull().default(new Date().toISOString()),
@@ -40,7 +40,7 @@ export const troubleshootSessions = sqliteTable("troubleshoot_sessions", {
   tailNumber: text("tail_number").notNull(),
   aircraftType: text("aircraft_type").notNull(),
   symptom: text("symptom").notNull(),
-  system: text("system").notNull(),         // which system was identified
+  system: text("system").notNull(),         // ATA chapter label (e.g. ATA 74 — Ignition)
   diagnosis: text("diagnosis").notNull(),   // root cause summary
   resolution: text("resolution").notNull(), // JSON array of steps / session log
   severity: text("severity").notNull().default("info"), // info | warning | critical
@@ -59,7 +59,7 @@ export const logbookEntries = sqliteTable("logbook_entries", {
   aircraftType: text("aircraft_type").notNull(),
   date: text("date").notNull(),            // YYYY-MM-DD
   entryType: text("entry_type").notNull(), // maintenance | inspection | repair | overhaul
-  system: text("system").notNull(),        // airframe | engine | avionics | etc.
+  system: text("system").notNull(),        // ATA chapter label or legacy category
   workPerformed: text("work_performed").notNull(),
   partsUsed: text("parts_used"),           // free text
   laborHours: real("labor_hours").notNull().default(0),
