@@ -39,13 +39,15 @@ const OUT_OF_DOMAIN_RULES: { category: OutOfDomainCategory; patterns: RegExp[] }
     category: "automotive",
     patterns: [
       /\bautomotive\b/i,
-      /\b(car|automobile|vehicle)\s+(repair|diagnostic|maintenance|manual)\b/i,
+      /\b(car|automobile|vehicle)\s+(repair|diagnostic|maintenance|manual|engine|alternator|battery)\b/i,
+      /\b(car|truck|suv|pickup|van)\s+(engine|alternator|battery|transmission|brakes?)\b/i,
       /\bcheck\s+engine\s+light\b/i,
       /\bobd-?ii?\b/i,
       /\b(brake\s+rotor|muffler|catalytic\s+converter|transmission\s+fluid)\b/i,
       /\b(honda|toyota|ford\s+f-?\d+|chevrolet|bmw|tesla|mercedes|nissan)\s+(repair|maintenance|service)\b/i,
       /\boil\s+change\s+(for\s+)?(my\s+)?(car|truck|suv|vehicle)\b/i,
       /\b(my|the)\s+(car|truck|suv|pickup|van)\b/i,
+      /\bfix\s+(my\s+)?(car|truck|suv|pickup|van)\b/i,
     ],
   },
   {
@@ -114,6 +116,15 @@ function detectOutOfDomainCategory(query: string): OutOfDomainCategory | undefin
   return undefined;
 }
 
+/** Hard bans — never treat as aviation even if shared terms (oil pressure, engine rough) appear. */
+const HARD_OUT_OF_DOMAIN: OutOfDomainCategory[] = [
+  "automotive",
+  "marine",
+  "hvac",
+  "industrial",
+  "general_non_aviation",
+];
+
 /** Returns whether the query is within approved aviation maintenance scope. */
 export function assessDomainScope(query: string): DomainScopeResult {
   const trimmed = query.trim();
@@ -123,6 +134,10 @@ export function assessDomainScope(query: string): DomainScopeResult {
   const category = detectOutOfDomainCategory(trimmed);
 
   if (category) {
+    // Car/boat/HVAC/etc. always out of scope — shared words like "oil pressure" must not override.
+    if (HARD_OUT_OF_DOMAIN.includes(category)) {
+      return { inScope: false, category };
+    }
     if (aviation && (category === "consumer_web" || category === "forums")) {
       return { inScope: false, category };
     }
