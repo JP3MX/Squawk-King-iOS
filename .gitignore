@@ -22,3 +22,7 @@ android/
 
 # Leftover downloaded CLI tool binary — not source, not needed
 .railway-cli/
+
+# Local portable Node / tooling (not for deploy)
+.tools/
+
