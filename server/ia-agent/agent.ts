@@ -100,6 +100,13 @@ const SYSTEM_PHRASES: { re: RegExp; weight: number; tag: string }[] = [
   { re: /\bspark\s*plug/, weight: 6, tag: "plug" },
   { re: /\bexhaust\b/, weight: 6, tag: "exhaust" },
   { re: /\bcarb(?:uretor)?\s*heat\b/, weight: 10, tag: "carb_heat" },
+  { re: /\b(?:dead|discharged|weak|failed)\s+batter(?:y|ies)\b/, weight: 14, tag: "dead_battery" },
+  { re: /\bbatter(?:y|ies)\b/, weight: 10, tag: "battery" },
+  { re: /\b(?:won'?t|will not|no)\s+start\b/, weight: 6, tag: "no_start" },
+  { re: /\bstarter\b/, weight: 6, tag: "starter" },
+  { re: /\b(?:low\s+)?voltage\b/, weight: 5, tag: "voltage" },
+  { re: /\balternator\b/, weight: 6, tag: "alternator" },
+  { re: /\belt\b/, weight: 4, tag: "elt" },
   { re: /\brough\b/, weight: 3, tag: "rough" },
   { re: /\brun-?up\b/, weight: 2, tag: "runup" },
 ];
@@ -138,6 +145,19 @@ export function scorePalmasEntry(entry: PalmasEntry, symptom: string, aircraftTy
     } else if (blobTags.has("exhaust") || blobTags.has("carb_heat")) {
       // Wrong-system false positive (e.g. exhaust clamp WO for a mag-drop squawk)
       score -= 25;
+    }
+  }
+
+  // Dead / main battery squawks — prefer main-battery replacement cases, not ELT backup batteries
+  if (symTags.has("dead_battery") || (symTags.has("battery") && (symTags.has("no_start") || symTags.has("voltage") || symTags.has("starter")))) {
+    if (blobTags.has("battery") && !blobTags.has("elt") && !/aspen|efd|backup battery|elt battery/i.test(blob)) {
+      score += 22;
+    }
+    if (blobTags.has("elt") || /aspen|efd|backup battery|elt battery/i.test(blob)) {
+      score -= 20;
+    }
+    if (blobTags.has("magneto") || blobTags.has("exhaust") || blobTags.has("carb_heat")) {
+      score -= 15;
     }
   }
 

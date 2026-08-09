@@ -203,6 +203,180 @@ function parseMagIsolationProgress(history: { role: string; content: string }[])
   return { hasRunupNumbers, plugsHarnessOk, magBodyIsolated, suspect };
 }
 
+/** Dead / discharged aircraft battery isolation (ATA 24). */
+function isBatterySymptom(text: string): boolean {
+  const t = text.toLowerCase();
+  // Don't steal magneto or pure ELT paths
+  if (isMagnetoSymptom(t) && !/\bbatter(?:y|ies)\b/.test(t)) return false;
+  if (/\belt\b/.test(t) && !/\b(main|aircraft|ship'?s?)\s+batter/i.test(t) && !/\bdead\s+batter/i.test(t)) {
+    return false;
+  }
+  return (
+    /\b(dead|discharged|weak|failed)\s+batter(?:y|ies)\b/.test(t) ||
+    (/\bbatter(?:y|ies)\b/.test(t) &&
+      /\b(won'?t start|will not start|no start|starter|low voltage|won'?t crank|no crank|master)\b/.test(t)) ||
+    (/\b(won'?t start|will not start|no crank|won'?t crank)\b/.test(t) &&
+      /\b(voltage|volt|battery|electrical)\b/.test(t))
+  );
+}
+
+function parseBatteryProgress(history: { role: string; content: string }[], symptom: string): {
+  hasVoltageReading: boolean;
+  lowVoltage: boolean;
+  terminalsOk: boolean;
+  loadTestFailed: boolean;
+  batteryCondemned: boolean;
+  chargingSystemSuspect: boolean;
+} {
+  const mechanicText = history
+    .filter(t => t.role === "mechanic")
+    .map(t => t.content)
+    .join("\n");
+  const all = `${symptom}\n${mechanicText}`.toLowerCase();
+
+  const voltMatch = mechanicText.match(/\b(\d{1,2}(?:\.\d+)?)\s*v(?:olts?)?\b/i);
+  const volts = voltMatch ? Number(voltMatch[1]) : null;
+  const hasVoltageReading = volts != null || /\bvoltage\b/i.test(mechanicText);
+  // 12V aircraft: static below ~12.0 is low; 24V systems below ~24
+  const lowVoltage =
+    (volts != null && volts < 12.0) ||
+    /\b(low voltage|discharged|dead battery|flat battery|10\.\d\s*v|11\.\d\s*v)\b/i.test(all);
+
+  const terminalsOk =
+    /\b(terminal|terminals|cable|cables|connection)\b/i.test(mechanicText) &&
+    /\b(clean|tight|ok|good|secure|no corrosion)\b/i.test(mechanicText);
+
+  const loadTestFailed =
+    /\b(load\s*test|capacity|fails load|failed load|collapses|under load)\b/i.test(mechanicText) &&
+    /\b(fail|failed|collapse|below|dead|weak|no capacity)\b/i.test(mechanicText);
+
+  const batteryCondemned =
+    /\b(battery is dead|dead battery|failed capacity|replace(?:ment)? battery|battery failed|condemn(?:ed)?(?:\s+the)?\s+battery|battery (?:is )?defective)\b/i.test(
+      mechanicText,
+    ) || loadTestFailed;
+
+  const chargingSystemSuspect =
+    /\b(alternator|regulator|charging)\b/i.test(mechanicText) &&
+    /\b(inop|failed|not charging|over.?volt|under.?volt|no output)\b/i.test(mechanicText);
+
+  return {
+    hasVoltageReading,
+    lowVoltage: !!lowVoltage,
+    terminalsOk,
+    loadTestFailed,
+    batteryCondemned,
+    chargingSystemSuspect,
+  };
+}
+
+function batteryIsolationResult(
+  input: LocalAnalyzeInput,
+  corpus: CorpusSearchResult,
+  top: RankedPalmasCase | undefined,
+): LocalAnalyzeResult | null {
+  const history = input.history ?? [];
+  const searchQuery = buildSearchQuery(input.symptom, history);
+  if (!isBatterySymptom(searchQuery)) return null;
+
+  const p = parseBatteryProgress(history, input.symptom);
+  const system = "ATA 24 — Electrical Power";
+  const severity = detectSeverity(searchQuery);
+  const primary =
+    top && top.score >= 15
+      ? `${top.tailNumber} (${top.aircraftType ?? "aircraft"}) — approved battery/electrical work log`
+      : (corpus.primarySource?.citation ?? "approved electrical/battery corpus");
+
+  // Step 1 — measure static voltage / confirm dead battery hypothesis
+  if (!p.hasVoltageReading) {
+    return wrapResult(
+      {
+        likelyCause: `No-start / low electrical power with a suspected dead battery is typically a discharged or failed main aircraft battery, open battery path, or (less often) starter circuit — confirm battery state of charge before condemning the starter (per ${primary}).`,
+        nextStep:
+          "Measure main battery open-circuit voltage at the battery terminals (master OFF). Note terminal condition (corrosion/loose). Then master ON and note bus voltage.",
+        whyThisStep:
+          "JP3 methodology: verify the energy source first. Voltage and connection integrity separate a dead battery from starter/contactor faults.",
+        system,
+        severity,
+        sessionComplete: false,
+        sessionMode: "squawk",
+        matchedCase: top
+          ? { tailNumber: top.tailNumber, aircraftType: top.aircraftType, score: top.score }
+          : undefined,
+      },
+      corpus,
+    );
+  }
+
+  // Step 2 — low voltage found; check connections / load capability
+  if (p.lowVoltage && !p.loadTestFailed && !p.batteryCondemned) {
+    return wrapResult(
+      {
+        likelyCause: `Low battery voltage supports a discharged or failed main battery as the primary cause of no-start / weak electrical power. Secure connections must be verified, then capacity confirmed under load.`,
+        nextStep:
+          "Clean/secure battery terminals and main ground/positive cables if needed, then perform a battery load/capacity test (or attempt controlled start load while monitoring voltage). Do not replace the starter until the battery passes a load test.",
+        whyThisStep: `Low static voltage (${primary} electrical troubleshooting pattern) points to battery state of charge/capacity before starter R&R.`,
+        system,
+        severity,
+        sessionComplete: false,
+        sessionMode: "squawk",
+        matchedCase: top
+          ? { tailNumber: top.tailNumber, aircraftType: top.aircraftType, score: top.score }
+          : undefined,
+      },
+      corpus,
+    );
+  }
+
+  // Step 3 — load test failed / battery condemned
+  if (p.batteryCondemned || p.loadTestFailed) {
+    return wrapResult(
+      {
+        likelyCause: `Main aircraft battery is dead/failed (failed load/capacity or confirmed discharged beyond serviceable limits). This is the defective unit causing no-start / low voltage — not the opposite of a serviceable battery.`,
+        nextStep:
+          "Replace the main aircraft battery with a serviceable unit (charge new/serviced battery as required), verify secure terminals/grounds, then ops-check master power, starter engagement, and charging indication after start.",
+        whyThisStep: `Approved battery corrective path (${primary}): remove/replace main battery when load test fails, then verify electrical system ops.`,
+        system,
+        severity: "warning",
+        sessionComplete: true,
+        sessionMode: "squawk",
+        resolution: `${input.tailNumber ?? top?.tailNumber ?? "Aircraft"} — main battery determined dead/failed after voltage and load/capacity checks. Replaced main aircraft battery; terminals secured; electrical/start ops check satisfactory. ${JP3_CERT}. Informational IA guidance only — certificated mechanic retains RTS authority.`,
+        partsThatMayBeNeeded: [
+          "main aircraft battery (serviceable/new per OEM)",
+          ...(top?.workPerformed?.match(/p\/n[:\s]*[\w-]+/gi)?.slice(0, 2) ?? []),
+        ],
+        matchedCase: top
+          ? { tailNumber: top.tailNumber, aircraftType: top.aircraftType, score: top.score }
+          : undefined,
+      },
+      corpus,
+    );
+  }
+
+  // Voltage OK path — not a dead battery
+  if (p.hasVoltageReading && !p.lowVoltage) {
+    return wrapResult(
+      {
+        likelyCause:
+          "Battery open-circuit voltage is not in the dead/discharged range — investigate starter contactor, starter motor, master/battery switch, or wiring rather than condemning the battery.",
+        nextStep:
+          "With known-good voltage, check battery master/relay, starter contactor click/power at starter, and cable voltage drop during crank attempt.",
+        whyThisStep:
+          "If the battery measures serviceable, the no-start is likely downstream of the battery (control or starter circuit).",
+        system,
+        severity: "warning",
+        sessionComplete: false,
+        sessionMode: "squawk",
+        matchedCase: top
+          ? { tailNumber: top.tailNumber, aircraftType: top.aircraftType, score: top.score }
+          : undefined,
+      },
+      corpus,
+    );
+  }
+
+  return null;
+}
+
 function magnetoIsolationResult(
   input: LocalAnalyzeInput,
   corpus: CorpusSearchResult,
@@ -426,9 +600,11 @@ export function analyzeLocally(input: LocalAnalyzeInput): LocalAnalyzeResult {
   const severity = detectSeverity(searchQuery);
   const stepFn = sessionMode === "squawk" ? stepFromSquawkCase : stepFromInspectionCase;
 
-  // Magneto L/R isolation path — must run before generic corpus replay (avoids exhaust/carb false matches)
+  // System isolation paths — before generic corpus replay (avoids wrong-system false matches)
   const magPath = magnetoIsolationResult(input, corpus, top);
   if (magPath) return magPath;
+  const battPath = batteryIsolationResult(input, corpus, top);
+  if (battPath) return battPath;
 
   if (turnIndex > 0) {
     const lastFinding = mechanicTurns[mechanicTurns.length - 1]?.content ?? "";
