@@ -1,1 +1,1 @@
-jp3-palmas-ata-directives-2026-08-07-v1.0.7
+﻿jp3-palmas-ata-directives-2026-08-09-v1.0.8-mag-isolation

@@ -120,11 +120,198 @@ function extractInspectionStep(work: string): string | null {
 }
 
 function mechanicFindingOk(text: string): boolean {
-  return /(no defect|no trouble|satisfactory|within spec|ops check good|could not duplicate|good|normal|in the green)/i.test(text);
+  // Require whole-session clear language — do NOT treat "normal color" / "right mag normal" as cleared.
+  if (/\b(still|however|but|except|rough|excessive|out of|failed|faulty|defective|scatter|inop|bad drop)\b/i.test(text)) {
+    return false;
+  }
+  return /\b(no defect(?:s)?(?:\s+found)?|no trouble found|could not duplicate|ops check (?:good|satisfactory)|within (?:spec|limits)|squawk cleared|both mags (?:normal|good|within limits))\b/i.test(
+    text,
+  );
 }
 
 function mechanicFoundIssue(text: string): boolean {
-  return /(found|broken|corrosion|loose|cracked|leak|failed|worn|missing|defect|fractured)/i.test(text);
+  return /(found|broken|corrosion|loose|cracked|leak|failed|worn|missing|defect|fractured|excessive|rough|out of time|scatter|inop|faulty)/i.test(
+    text,
+  );
+}
+
+/** Magneto / mag-drop isolation — identify which mag is defective from run-up data. */
+function isMagnetoSymptom(text: string): boolean {
+  return /\b(mag(?:neto)?s?|mag\s*drop|ignition|p-?lead)\b/i.test(text);
+}
+
+type MagSide = "left" | "right" | "unknown";
+
+function parseSuspectMagSide(text: string): MagSide {
+  const t = text.toLowerCase();
+
+  const leftDropM = t.match(/left\s+mag(?:neto)?[^\n.]{0,60}drop[^\d]{0,16}(\d{2,3})/i);
+  const rightDropM = t.match(/right\s+mag(?:neto)?[^\n.]{0,60}drop[^\d]{0,16}(\d{2,3})/i);
+  const leftRpm = leftDropM ? Number(leftDropM[1]) : null;
+  const rightRpm = rightDropM ? Number(rightDropM[1]) : null;
+
+  const leftHigh = leftRpm != null && leftRpm >= 150;
+  const rightHigh = rightRpm != null && rightRpm >= 150;
+  const leftLow = leftRpm != null && leftRpm < 150;
+  const rightLow = rightRpm != null && rightRpm < 150;
+
+  const leftRough = /left\s+mag(?:neto)?[^\n.]{0,80}\b(rough|excessive|faulty|defective|inop|out of time|scatter|bad)\b/i.test(
+    t,
+  );
+  const rightRough = /right\s+mag(?:neto)?[^\n.]{0,80}\b(rough|excessive|faulty|defective|inop|out of time|scatter|bad)\b/i.test(
+    t,
+  );
+  const leftOk = /left\s+mag(?:neto)?[^\n.]{0,60}\b(normal|smooth|good|ok|within)\b/i.test(t);
+  const rightOk = /right\s+mag(?:neto)?[^\n.]{0,60}\b(normal|smooth|good|ok|within)\b/i.test(t);
+
+  const leftBad = leftHigh || leftRough;
+  const rightBad = rightHigh || rightRough;
+  const leftGood = leftLow || leftOk;
+  const rightGood = rightLow || rightOk;
+
+  if (leftBad && !rightBad) return "left";
+  if (rightBad && !leftBad) return "right";
+  if (leftBad && rightGood) return "left";
+  if (rightBad && leftGood) return "right";
+  return "unknown";
+}
+
+function parseMagIsolationProgress(history: { role: string; content: string }[]): {
+  hasRunupNumbers: boolean;
+  plugsHarnessOk: boolean;
+  magBodyIsolated: boolean;
+  suspect: MagSide;
+} {
+  const mechanicText = history
+    .filter(t => t.role === "mechanic")
+    .map(t => t.content)
+    .join("\n");
+  const all = mechanicText;
+  const suspect = parseSuspectMagSide(all);
+  const hasRunupNumbers =
+    /\b(1700|mag check|run-?up)\b/i.test(all) &&
+    (/\b(left|right|l\/h|r\/h)\b/i.test(all) || /\bdrop\b/i.test(all));
+  const plugsHarnessOk =
+    /\b(plug|harness|lead)\b/i.test(all) &&
+    /\b(ok|good|clean|normal|within|no crack|resistance within)\b/i.test(all) &&
+    !/\b(plug|harness|lead)[^\n.]{0,40}(fouled|bad|failed|cracked|open)\b/i.test(all);
+  const magBodyIsolated =
+    /\b(p-?lead|swapped|swap).{0,40}(fault|stayed|remained|with)\b/i.test(all) ||
+    /\b(timing|scatter|out of time|mag(?:neto)? body|internal)\b/i.test(all) ||
+    /\b(conclude|isolated|defective|faulty).{0,40}mag/i.test(all) ||
+    /\bmag.{0,40}(defective|faulty|failed|to replace|overhaul)\b/i.test(all);
+  return { hasRunupNumbers, plugsHarnessOk, magBodyIsolated, suspect };
+}
+
+function magnetoIsolationResult(
+  input: LocalAnalyzeInput,
+  corpus: CorpusSearchResult,
+  top: RankedPalmasCase | undefined,
+): LocalAnalyzeResult | null {
+  const history = input.history ?? [];
+  const searchQuery = buildSearchQuery(input.symptom, history);
+  if (!isMagnetoSymptom(searchQuery)) return null;
+
+  const progress = parseMagIsolationProgress(history);
+  const system = "ATA 74 — Ignition";
+  const severity = detectSeverity(searchQuery);
+  // Prefer ranked magneto case (e.g. N4203Q left mag failure) over generic corpus primary
+  const primary =
+    top && top.score >= 15
+      ? `${top.tailNumber} (${top.aircraftType ?? "aircraft"}) — approved magneto work log`
+      : (corpus.primarySource?.citation ?? "approved magneto/ignition corpus");
+  const sideLabel = (s: MagSide) => (s === "left" ? "LEFT" : s === "right" ? "RIGHT" : "the affected");
+
+  // Turn 0 — no mag check numbers yet
+  if (!progress.hasRunupNumbers && progress.suspect === "unknown") {
+    return wrapResult(
+      {
+        likelyCause: `Asymmetric mag drop / rough on one mag is typically an ignition-system fault (magneto, harness, or plug on the affected side) — isolate which magneto is defective before replacing parts (per ${primary}).`,
+        nextStep:
+          "Run mag check at 1700 RPM (or POH procedure). Record BOTH, LEFT-only, and RIGHT-only RPM drop and whether each is smooth or rough.",
+        whyThisStep:
+          "JP3 methodology: duplicate the squawk on the ground and identify the bad side (L vs R) before component replacement.",
+        system,
+        severity,
+        sessionComplete: false,
+        sessionMode: "squawk",
+        matchedCase: top
+          ? { tailNumber: top.tailNumber, aircraftType: top.aircraftType, score: top.score }
+          : undefined,
+      },
+      corpus,
+    );
+  }
+
+  // Have side data, not yet plugs checked
+  if (progress.suspect !== "unknown" && !progress.plugsHarnessOk && !progress.magBodyIsolated) {
+    const side = sideLabel(progress.suspect);
+    return wrapResult(
+      {
+        likelyCause: `${side} magneto circuit is the primary suspect — excessive/rough drop on that mag with the opposite mag normal points to the ${side.toLowerCase()} ignition path (magneto, harness, or plugs), not the good-side mag.`,
+        nextStep: `Inspect spark plugs and ignition harness on the ${side.toLowerCase()} mag side (remove/inspect plugs for fouling/cracks; check lead resistance). Do not condemn the ${side.toLowerCase()} magneto until plugs/leads are ruled out.`,
+        whyThisStep: `Asymmetric mag check data isolates the fault to the ${side.toLowerCase()} side; inspect-before-replace per approved magneto troubleshooting pattern (${primary}).`,
+        system,
+        severity,
+        sessionComplete: false,
+        sessionMode: "squawk",
+        matchedCase: top
+          ? { tailNumber: top.tailNumber, aircraftType: top.aircraftType, score: top.score }
+          : undefined,
+      },
+      corpus,
+    );
+  }
+
+  // Plugs OK — still bad side → focus magneto
+  if (progress.suspect !== "unknown" && progress.plugsHarnessOk && !progress.magBodyIsolated) {
+    const side = sideLabel(progress.suspect);
+    return wrapResult(
+      {
+        likelyCause: `With plugs/harness satisfactory and the fault remaining on the ${side.toLowerCase()} mag only, the ${side} magneto itself (timing, internal failure, or drive) is the likely defective unit.`,
+        nextStep: `Check ${side.toLowerCase()} mag P-lead grounding and magneto-to-engine timing. If timing is out/scatter or fault follows the mag body (not the P-lead), remove and replace/overhaul the ${side.toLowerCase()} magneto per OEM data.`,
+        whyThisStep: `Corpus magneto corrective path (${primary}): verify timing and isolate mag body after secondary ignition components check good.`,
+        system,
+        severity,
+        sessionComplete: false,
+        sessionMode: "squawk",
+        partsThatMayBeNeeded: top?.workPerformed?.match(/p\/n[:\s]*[\w-]+/gi)?.slice(0, 3),
+        matchedCase: top
+          ? { tailNumber: top.tailNumber, aircraftType: top.aircraftType, score: top.score }
+          : undefined,
+      },
+      corpus,
+    );
+  }
+
+  // Mag body isolated / defective concluded
+  if (progress.suspect !== "unknown" && (progress.magBodyIsolated || progress.plugsHarnessOk)) {
+    const side = sideLabel(progress.suspect);
+    if (progress.magBodyIsolated || (progress.plugsHarnessOk && progress.hasRunupNumbers)) {
+      // Only complete when isolation language present
+      if (progress.magBodyIsolated) {
+        return wrapResult(
+          {
+            likelyCause: `${side} magneto is defective (fault remains with that mag after plug/harness and/or P-lead/timing isolation). The opposite magneto is not indicated as the failed unit.`,
+            nextStep: `Replace or overhaul the ${side.toLowerCase()} magneto, time both magnetos to the engine per data plate / OEM (e.g. Lycoming) procedures, then ground-run and confirm mag drops within limits on both sides.`,
+            whyThisStep: `Approved magneto work pattern (${primary}): remove/replace defective mag, retime, ops-check mag drops before RTS.`,
+            system,
+            severity: "warning",
+            sessionComplete: true,
+            sessionMode: "squawk",
+            resolution: `${input.tailNumber ?? top?.tailNumber ?? "Aircraft"} — ${side} magneto determined defective after mag-check isolation and follow-on inspection. Corrected by magneto replacement/overhaul and timing to OEM specs; post-maintenance mag drops within limits. ${JP3_CERT}. Informational IA guidance only — certificated mechanic retains RTS authority.`,
+            partsThatMayBeNeeded: ["magneto (overhauled/new per OEM)", ...(top?.workPerformed?.match(/p\/n[:\s]*[\w-]+/gi)?.slice(0, 2) ?? [])],
+            matchedCase: top
+              ? { tailNumber: top.tailNumber, aircraftType: top.aircraftType, score: top.score }
+              : undefined,
+          },
+          corpus,
+        );
+      }
+    }
+  }
+
+  return null;
 }
 
 function wrapResult(
@@ -238,6 +425,10 @@ export function analyzeLocally(input: LocalAnalyzeInput): LocalAnalyzeResult {
   const system = detectSystem(searchQuery);
   const severity = detectSeverity(searchQuery);
   const stepFn = sessionMode === "squawk" ? stepFromSquawkCase : stepFromInspectionCase;
+
+  // Magneto L/R isolation path — must run before generic corpus replay (avoids exhaust/carb false matches)
+  const magPath = magnetoIsolationResult(input, corpus, top);
+  if (magPath) return magPath;
 
   if (turnIndex > 0) {
     const lastFinding = mechanicTurns[mechanicTurns.length - 1]?.content ?? "";

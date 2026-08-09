@@ -1,6 +1,6 @@
-{
+﻿{
   "name": "squawk-king-ia",
-  "version": "1.0.7",
+  "version": "1.0.8",
   "license": "MIT",
   "type": "module",
   "scripts": {
@@ -128,3 +128,4 @@
     "better-sqlite3@11.10.0": true
   }
 }
+

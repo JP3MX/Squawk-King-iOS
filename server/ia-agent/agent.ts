@@ -89,17 +89,65 @@ export function detectSessionMode(symptom: string): IASessionMode {
   return "squawk";
 }
 
+/** High-value aviation tokens — prefer phrase overlap over generic "engine/run-up" noise. */
+const SYSTEM_PHRASES: { re: RegExp; weight: number; tag: string }[] = [
+  { re: /\bleft\s+mag(?:neto)?\b/, weight: 14, tag: "left_mag" },
+  { re: /\bright\s+mag(?:neto)?\b/, weight: 14, tag: "right_mag" },
+  { re: /\bmag(?:neto)?\s*drop\b/, weight: 12, tag: "mag_drop" },
+  { re: /\bmagneto(?:s)?\b/, weight: 10, tag: "magneto" },
+  { re: /\bignition\b/, weight: 8, tag: "ignition" },
+  { re: /\bp-?lead\b/, weight: 8, tag: "plead" },
+  { re: /\bspark\s*plug/, weight: 6, tag: "plug" },
+  { re: /\bexhaust\b/, weight: 6, tag: "exhaust" },
+  { re: /\bcarb(?:uretor)?\s*heat\b/, weight: 10, tag: "carb_heat" },
+  { re: /\brough\b/, weight: 3, tag: "rough" },
+  { re: /\brun-?up\b/, weight: 2, tag: "runup" },
+];
+
+function collectTags(text: string): Set<string> {
+  const tags = new Set<string>();
+  const t = text.toLowerCase();
+  for (const p of SYSTEM_PHRASES) {
+    if (p.re.test(t)) tags.add(p.tag);
+  }
+  return tags;
+}
+
 export function scorePalmasEntry(entry: PalmasEntry, symptom: string, aircraftType?: string): number {
   const sym = symptom.toLowerCase();
-  const blob = `${entry.squawk ?? ""} ${entry.workPerformed} ${entry.workLog ?? ""}`.toLowerCase();
+  const name = `${(entry as any).workOrderName ?? ""} ${entry.squawk ?? ""}`.toLowerCase();
+  const blob = `${name} ${entry.workPerformed} ${entry.workLog ?? ""}`.toLowerCase();
   let score = 0;
 
-  const symWords = sym.split(/\s+/).filter(w => w.length > 3);
-  for (const w of symWords) if (blob.includes(w)) score += 2;
+  // Prefer multi-char words but de-emphasize ultra-common fillers
+  const stop = new Set(["with", "from", "that", "this", "when", "were", "have", "been", "during", "other", "need", "identify", "which"]);
+  const symWords = sym.split(/\s+/).filter(w => w.length > 3 && !stop.has(w));
+  for (const w of symWords) if (blob.includes(w)) score += 1;
+
+  // Phrase / system alignment
+  const symTags = collectTags(sym);
+  const blobTags = collectTags(blob);
+  for (const p of SYSTEM_PHRASES) {
+    if (p.re.test(sym) && p.re.test(blob)) score += p.weight;
+  }
+
+  // Hard boost when work-order title matches the squawk system
+  if (symTags.has("magneto") || symTags.has("mag_drop") || symTags.has("left_mag") || symTags.has("right_mag")) {
+    if (blobTags.has("magneto") || blobTags.has("mag_drop") || blobTags.has("left_mag") || blobTags.has("right_mag")) {
+      score += 20;
+    } else if (blobTags.has("exhaust") || blobTags.has("carb_heat")) {
+      // Wrong-system false positive (e.g. exhaust clamp WO for a mag-drop squawk)
+      score -= 25;
+    }
+  }
+
+  // Side-specific: left-mag symptoms should prefer left-mag cases
+  if (symTags.has("left_mag") && blobTags.has("left_mag")) score += 8;
+  if (symTags.has("right_mag") && blobTags.has("right_mag")) score += 8;
 
   const ac = (aircraftType ?? "").toLowerCase();
-  if (ac && entry.aircraftType?.toLowerCase().includes(ac.split("-")[0] ?? ac)) score += 3;
-  if (ac.includes("172") && (entry.aircraftType?.includes("172") || blob.includes("c172"))) score += 2;
+  if (ac && entry.aircraftType?.toLowerCase().includes(ac.split(/\s|-/)[0] ?? ac)) score += 3;
+  if (ac.includes("172") && (entry.aircraftType?.includes("172") || blob.includes("c172") || blob.includes("172"))) score += 2;
   if (ac.includes("34") && (entry.aircraftType?.includes("34") || blob.includes("pa34"))) score += 2;
 
   if (entry.trainingTier === "prime" || !entry.trainingTier) score += 1;
@@ -110,7 +158,10 @@ export function scorePalmasEntry(entry: PalmasEntry, symptom: string, aircraftTy
 function corpusPoolForMode(mode: IASessionMode): PalmasEntry[] {
   const corpus = loadCorpus();
   if (!corpus) return [];
-  if (mode === "squawk") return corpus.squawkCases ?? [];
+  if (mode === "squawk") {
+    // Reactive squawks are often closed out as maintenance WOs — include both pools
+    return [...(corpus.squawkCases ?? []), ...(corpus.maintenanceEntries ?? [])];
+  }
   if (mode === "maintenance") return [...(corpus.maintenanceEntries ?? []), ...(corpus.squawkCases ?? [])];
   return [...(corpus.inspectionEntries ?? []), ...(corpus.maintenanceEntries ?? [])];
 }
