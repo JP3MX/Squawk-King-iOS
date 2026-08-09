@@ -61,6 +61,30 @@ function requireAuth(req: Request, res: Response, next: any) {
   res.status(401).json({ error: "Unauthorized" });
 }
 
+// Gate a route behind a paid plan. Checks the `subscriptions` table (not
+// users.plan) because subscriptions.status is the source of truth for
+// whether a plan is actually active, past_due, or canceled — a user can
+// have plan="pro" stamped on their row from a stale webhook while their
+// subscription itself has since lapsed.
+function requirePlan(...allowedPlans: Array<"pro" | "enterprise">) {
+  return (req: Request, res: Response, next: any) => {
+    const u = req.user as any;
+    if (!u?.email) return res.status(401).json({ error: "Unauthorized" });
+
+    const sub = storage.getSubscriptionByEmail(u.email);
+    const effectivePlan = sub?.status === "active" ? sub.plan : "free";
+
+    if (!allowedPlans.includes(effectivePlan as any)) {
+      return res.status(402).json({
+        error: "upgrade_required",
+        message: `This feature requires a ${allowedPlans.join(" or ")} plan.`,
+        currentPlan: effectivePlan,
+      });
+    }
+    next();
+  };
+}
+
 function requireAdmin(req: Request, res: Response, next: any) {
   if (!req.isAuthenticated() || !req.user)
     return res.status(401).json({ error: "Unauthorized" });
@@ -125,7 +149,6 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
         openai: Boolean(OPENAI_API_KEY),
       },
       iaBrain: {
-        primeMechanic: "[REDACTED MECHANIC]",
         jp3Corpus: fs.existsSync(palmasCorpusPath) && palmasStats.loaded,
         palmasCorpus: palmasStats,
         methodology: fs.existsSync(methodologyPath) || fs.existsSync(path.join(TRAINING_DIR, "methodology.md")),
@@ -348,7 +371,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   });
 
   // POST /api/troubleshoot/analyze — guided one-step-at-a-time IA diagnosis
-  app.post("/api/troubleshoot/analyze", requireAuth, async (req, res) => {
+  app.post("/api/troubleshoot/analyze", requireAuth, requirePlan("pro", "enterprise"), async (req, res) => {
     const { symptom, tailNumber, aircraftType, history } = req.body as {
       symptom?: string; tailNumber?: string; aircraftType?: string;
       history?: { role: "ai" | "mechanic"; content: string }[];
@@ -465,7 +488,7 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   });
 
   // POST /api/troubleshoot/diagnose — real AI diagnostic
-  app.post("/api/troubleshoot/diagnose", requireAuth, async (req, res) => {
+  app.post("/api/troubleshoot/diagnose", requireAuth, requirePlan("pro", "enterprise"), async (req, res) => {
     const { symptom, tailNumber, aircraftType, system } = req.body;
     if (!symptom || symptom.trim().length < 5)
       return res.status(400).json({ error: "Please describe the symptom in more detail" });
@@ -818,18 +841,29 @@ Respond ONLY as valid JSON:
           const sub = event.data.object as Stripe.Subscription;
           const priceId = sub.items.data[0]?.price?.id ?? "";
           const plan = planFromPriceId(priceId);
-          storage.updateSubscriptionByStripeId(sub.id, {
+          const status = sub.status === "active" ? "active" : sub.status as any;
+          const updated = storage.updateSubscriptionByStripeId(sub.id, {
             plan,
-            status: sub.status === "active" ? "active" : sub.status as any,
+            status,
             currentPeriodEnd: subscriptionPeriodEnd(sub),
             cancelAtPeriodEnd: sub.cancel_at_period_end ? 1 : 0,
             stripePriceId: priceId,
           });
+          // Keep users.plan in sync so anything that reads it directly
+          // (rather than the subscriptions table) doesn't show stale data.
+          if (updated?.email) {
+            const user = storage.getUserByEmail(updated.email);
+            if (user) storage.updateUserPlan(user.id, status === "active" ? plan : "free");
+          }
           break;
         }
         case "customer.subscription.deleted": {
           const sub = event.data.object as Stripe.Subscription;
-          storage.updateSubscriptionByStripeId(sub.id, { plan: "free", status: "canceled", cancelAtPeriodEnd: 0 });
+          const updated = storage.updateSubscriptionByStripeId(sub.id, { plan: "free", status: "canceled", cancelAtPeriodEnd: 0 });
+          if (updated?.email) {
+            const user = storage.getUserByEmail(updated.email);
+            if (user) storage.updateUserPlan(user.id, "free");
+          }
           break;
         }
         case "invoice.payment_failed": {

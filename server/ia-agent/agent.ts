@@ -46,6 +46,42 @@ interface PalmasCorpus {
 const CORPUS_FILE = "jp3-palmas-corpus.json";
 const METHODOLOGY_FILES = ["jp3-palmas-methodology.md", "methodology.md"];
 
+// ── Credential redaction ────────────────────────────────────────────────
+// Raw historical work logs sometimes embed the mechanic's real name and/or
+// A&P/IA certificate number as part of a signoff line (e.g. "S/[REDACTED MECHANIC]
+// [REDACTED CERTIFICATE]"). That text must never reach a generated diagnosis,
+// logbook entry, or API response — see the hard rule: no mechanic name or
+// certificate number in anything the app surfaces. Redaction happens once,
+// here, at corpus load time, so every downstream consumer (excerpt building,
+// text-extraction helpers, future code) gets clean text automatically.
+const CREDENTIAL_PATTERNS: RegExp[] = [
+  // "S/[REDACTED MECHANIC] [REDACTED CERTIFICATE]" and near variants, incl. stray S/N noise
+  /S\/?[\w-]{0,10}\s*Joe\s+Palmas\s+III\s*,?\s*A&P\s*#?\s*\d{4,8}\s*(I\.?A\.?)?/gi,
+  // "[REDACTED CERTIFICATE]" on its own, without the preceding name
+  /A&P\s*#?\s*\d{4,8}\s*(I\.?A\.?)?/gi,
+  // Bare mechanic name anywhere else in the text
+  /Joe\s+Palmas\s+III/gi,
+  // Bare certificate number anywhere else in the text
+  /\b[REDACTED CERTIFICATE NUMBER]\b/g,
+];
+
+export function redactCredentials(text: string): string {
+  if (!text) return text;
+  let out = text;
+  for (const pattern of CREDENTIAL_PATTERNS) out = out.replace(pattern, "[mechanic credential redacted]");
+  // Collapse runs of the redaction marker left behind by overlapping patterns
+  out = out.replace(/(\[mechanic credential redacted\][\s,]*){2,}/gi, "[mechanic credential redacted] ");
+  return out;
+}
+
+function sanitizeEntry<T extends PalmasEntry>(entry: T): T {
+  return {
+    ...entry,
+    workPerformed: redactCredentials(entry.workPerformed ?? ""),
+    workLog: entry.workLog ? redactCredentials(entry.workLog) : entry.workLog,
+  };
+}
+
 let corpusCache: PalmasCorpus | null = null;
 let methodologyCache: string | null = null;
 
@@ -61,7 +97,14 @@ function readJson<T>(filePath: string): T | null {
 
 function loadCorpus(): PalmasCorpus | null {
   if (corpusCache) return corpusCache;
-  corpusCache = readJson<PalmasCorpus>(path.join(TRAINING_DIR, CORPUS_FILE));
+  const raw = readJson<PalmasCorpus>(path.join(TRAINING_DIR, CORPUS_FILE));
+  if (!raw) return null;
+  corpusCache = {
+    ...raw,
+    squawkCases: (raw.squawkCases ?? []).map(sanitizeEntry),
+    inspectionEntries: (raw.inspectionEntries ?? []).map(sanitizeEntry),
+    maintenanceEntries: (raw.maintenanceEntries ?? []).map(sanitizeEntry),
+  };
   return corpusCache;
 }
 

@@ -2,6 +2,7 @@ import { CORPUS_UNAVAILABLE_MESSAGE, MAINTENANCE_DISCLAIMER } from "@shared/cons
 import {
   detectSessionMode,
   rankPalmasCases,
+  redactCredentials,
   JP3_MECHANIC,
   type IASessionMode,
   type RankedPalmasCase,
@@ -80,7 +81,10 @@ function logbookSourceType(mode: IASessionMode): ApprovedSourceType {
 function logbookToSource(entry: RankedPalmasCase, mode: IASessionMode): ApprovedSource {
   const refs = entry.references?.filter(Boolean).join("; ");
   const squawk = entry.squawk?.trim();
-  const excerpt = (entry.workLog || entry.workPerformed).slice(0, 500);
+  // Already redacted at corpus load time (agent.ts loadCorpus); redact again
+  // here as a defense-in-depth backstop in case this is ever called with
+  // data from a source that bypasses that load path.
+  const excerpt = redactCredentials((entry.workLog || entry.workPerformed).slice(0, 500));
   const citation = [
     `${entry.tailNumber}${entry.aircraftType ? ` (${entry.aircraftType})` : ""}`,
     squawk ? `Squawk: ${squawk.slice(0, 120)}` : null,
@@ -104,7 +108,7 @@ function manualToSource(m: RankedManualSource): ApprovedSource {
   return {
     type,
     citation: m.citation,
-    excerpt: m.excerpt.slice(0, 500),
+    excerpt: redactCredentials(m.excerpt.slice(0, 500)),
     score: m.score,
   };
 }
@@ -113,7 +117,7 @@ function regulatoryToSource(r: RankedRegulatorySource): ApprovedSource {
   return {
     type: "faa_guidance",
     citation: r.citation,
-    excerpt: r.excerpt.slice(0, 400),
+    excerpt: redactCredentials(r.excerpt.slice(0, 400)),
     score: r.score,
     url: r.url,
   };
@@ -125,7 +129,9 @@ function ataReferenceToSource(r: RankedAtaReference): ApprovedSource {
     type: isReg ? "faa_guidance" : "manual",
     citation: `${r.label}: ${r.citation}`,
     // Include chapter title + document name so query keyword filtering can retain chapter hits
-    excerpt: `ATA chapter ${r.ata} ${r.title}. Reference document: ${r.citation}. Use this approved citation when work falls under ${r.label}.`,
+    excerpt: redactCredentials(
+      `ATA chapter ${r.ata} ${r.title}. Reference document: ${r.citation}. Use this approved citation when work falls under ${r.label}.`,
+    ),
     score: Math.max(r.score, MIN_MANUAL_SCORE),
   };
 }
