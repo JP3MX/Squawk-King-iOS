@@ -40,7 +40,7 @@ import { getRegulatoryStats } from "./ia-agent/regulatory";
 import { TRAINING_DIR, MANUALS_DIR } from "./ia-agent/paths";
 import { analyzeLocally, isLocalBrainEnabled } from "./ia-agent/localBrain";
 
-const APP_VERSION = "1.0.6";
+const APP_VERSION = "1.0.8";
 
 declare module "express-session" {
   interface SessionData { userId?: number }

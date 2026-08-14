@@ -1,1 +1,1 @@
-jp3-palmas-battery-isolation-2026-08-09-v1.0.8
+jp3-palmas-corpus-import-2026-08-13-v1.0.8
