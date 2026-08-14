@@ -146,26 +146,36 @@ const IN_SCOPE_DOC_TYPES: ManualDocType[] = [
 function scoreKnowledge(k: ManualKnowledgeEntry, symptom: string, aircraftType?: string): number {
   const sym = symptom.toLowerCase();
   const blob = `${k.fileName} ${k.docType} ${k.category} ${k.topics.join(" ")} ${k.aircraft.join(" ")} ${k.excerpt ?? ""}`.toLowerCase();
-  let score = 0;
-  for (const t of k.topics) if (sym.includes(t) || blob.includes(t)) score += 2;
-  const ac = (aircraftType ?? "").toLowerCase();
-  for (const a of k.aircraft) if (ac && (ac.includes(a.toLowerCase().split(" ").pop()!) || a.toLowerCase().includes(ac))) score += 4;
-  if (sym.split(/\s+/).filter(w => w.length > 3).some(w => blob.includes(w))) score += 1;
 
-  // Maintenance manuals + IPCs are primary technical sources
-  if (k.docType === "maintenance_manual") score += 3;
+  // Relevance signal: does the actual query (symptom / aircraft type) point at this
+  // document, independent of the document's own metadata? `blob` is partly built
+  // FROM k.topics, so checking `blob.includes(t)` for a topic drawn from that same
+  // list is always true regardless of the query — that previously let any manual
+  // with a long topics list (e.g. a wheels/brakes parts catalog) outscore everything
+  // else for unrelated symptoms (electrical, avionics, engine...).
+  let relevance = 0;
+  for (const t of k.topics) if (sym.includes(t)) relevance += 2;
+
+  const ac = (aircraftType ?? "").toLowerCase();
+  for (const a of k.aircraft) if (ac && (ac.includes(a.toLowerCase().split(" ").pop()!) || a.toLowerCase().includes(ac))) relevance += 4;
+
+  if (sym.split(/\s+/).filter(w => w.length > 3).some(w => blob.includes(w))) relevance += 1;
+
   if (k.docType === "ipc_parts" || k.docType === "parts_reference") {
-    if (SYSTEM_KEYWORDS.parts.some(w => sym.includes(w))) score += 5;
-    else score += 2;
+    if (SYSTEM_KEYWORDS.parts.some(w => sym.includes(w))) relevance += 5;
   }
-  // Avionics manuals are gold for radio/GPS/transponder/autopilot squawks
-  if (k.docType === "avionics_manual") {
-    if (SYSTEM_KEYWORDS.avionics.some(w => sym.includes(w))) score += 7;
-    else score += 3;
-  }
-  if (k.docType === "regulatory_reference") score += 3;
-  if (k.docType === "component_manual") score += 2;
-  if (k.category.startsWith("ipc_")) score += 2;
+  if (k.docType === "avionics_manual" && SYSTEM_KEYWORDS.avionics.some(w => sym.includes(w))) relevance += 7;
+
+  // No topical/aircraft signal at all — do not cite this document, no matter its type.
+  if (relevance === 0) return 0;
+
+  // Once there's a genuine relevance signal, prefer higher-authority document types.
+  let score = relevance;
+  if (k.docType === "maintenance_manual") score += 2;
+  if (k.docType === "avionics_manual") score += 1;
+  if (k.docType === "regulatory_reference") score += 2;
+  if (k.docType === "component_manual") score += 1;
+  if (k.category.startsWith("ipc_")) score += 1;
   if (["engine", "airframe_cessna", "ignition", "inspection_procedures", "avionics"].includes(k.category)) score += 1;
   return score;
 }

@@ -26,3 +26,6 @@ android/
 # Local portable Node / tooling (not for deploy)
 .tools/
 
+# Unredacted corpus backups — contain raw mechanic name/cert/PII, never commit
+server/ia-agent/training/*.pre-*-import.backup.json
+

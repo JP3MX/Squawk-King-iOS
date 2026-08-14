@@ -152,7 +152,65 @@ const SYSTEM_PHRASES: { re: RegExp; weight: number; tag: string }[] = [
   { re: /\belt\b/, weight: 4, tag: "elt" },
   { re: /\brough\b/, weight: 3, tag: "rough" },
   { re: /\brun-?up\b/, weight: 2, tag: "runup" },
+
+  // Landing gear / brakes — previously absent, so gear/brake/tire squawks had no
+  // topical scoring at all and were decided by incidental word overlap alone.
+  { re: /\blanding\s*gear\b/, weight: 12, tag: "landing_gear" },
+  { re: /\b(?:main|nose)\s*gear\b/, weight: 10, tag: "gear" },
+  { re: /\bgear\b/, weight: 2, tag: "gear" },
+  { re: /\bbrake(?:s)?\b/, weight: 10, tag: "brake" },
+  { re: /\btire(?:s)?\b/, weight: 8, tag: "tire" },
+  { re: /\bwheel(?:s)?\b/, weight: 6, tag: "wheel" },
+  { re: /\boleo\b/, weight: 8, tag: "oleo" },
+  { re: /\bshimmy\b/, weight: 8, tag: "shimmy" },
+  { re: /\bstrut\b/, weight: 6, tag: "strut" },
+
+  // Avionics / navigation
+  { re: /\bgps\b/, weight: 10, tag: "gps" },
+  { re: /\btransponder\b/, weight: 10, tag: "transponder" },
+  { re: /\bnav(?:igation)?\s*light\b/, weight: 10, tag: "nav_light" },
+  { re: /\bautopilot\b/, weight: 8, tag: "autopilot" },
+  { re: /\bavionics\b/, weight: 8, tag: "avionics" },
+  { re: /\bradio\b/, weight: 6, tag: "radio" },
+  { re: /\baltimeter\b/, weight: 8, tag: "altimeter" },
+  { re: /\bintercom\b/, weight: 6, tag: "intercom" },
+
+  // Flight controls
+  { re: /\brudder\b/, weight: 10, tag: "rudder" },
+  { re: /\baileron\b/, weight: 10, tag: "aileron" },
+  { re: /\belevator\b/, weight: 10, tag: "elevator" },
+  { re: /\bflap(?:s)?\b/, weight: 8, tag: "flaps" },
+  { re: /\btrim\b/, weight: 6, tag: "trim" },
+  { re: /\bcontrol\s*(?:cable|surface|column|yoke)\b/, weight: 8, tag: "flight_controls" },
+
+  // Fuel
+  { re: /\bfuel\b/, weight: 8, tag: "fuel" },
+  { re: /\bcarb(?:uretor)?\b/, weight: 6, tag: "carb" },
+  { re: /\bmixture\b/, weight: 6, tag: "mixture" },
+  { re: /\bprimer\b/, weight: 6, tag: "primer" },
+
+  // Propeller
+  { re: /\bprop(?:eller)?\b/, weight: 8, tag: "propeller" },
+  { re: /\bspinner\b/, weight: 6, tag: "spinner" },
+  { re: /\bblade\b/, weight: 6, tag: "blade" },
 ];
+
+/** Coarse system groupings used only for the generic cross-system mismatch penalty below. */
+const SYSTEM_GROUPS: Record<string, string[]> = {
+  ignition: ["left_mag", "right_mag", "mag_drop", "magneto", "ignition", "plead", "plug"],
+  electrical: ["dead_battery", "battery", "no_start", "starter", "voltage", "alternator"],
+  landing_gear: ["landing_gear", "gear", "brake", "tire", "wheel", "oleo", "shimmy", "strut"],
+  avionics: ["gps", "transponder", "nav_light", "autopilot", "avionics", "radio", "altimeter", "intercom"],
+  flight_controls: ["rudder", "aileron", "elevator", "flaps", "trim", "flight_controls"],
+  fuel: ["fuel", "carb", "mixture", "primer", "carb_heat"],
+  propeller: ["propeller", "spinner", "blade"],
+};
+
+function systemsOf(tags: Set<string>): string[] {
+  return Object.entries(SYSTEM_GROUPS)
+    .filter(([, sysTags]) => sysTags.some(t => tags.has(t)))
+    .map(([sys]) => sys);
+}
 
 function collectTags(text: string): Set<string> {
   const tags = new Set<string>();
@@ -207,6 +265,18 @@ export function scorePalmasEntry(entry: PalmasEntry, symptom: string, aircraftTy
   // Side-specific: left-mag symptoms should prefer left-mag cases
   if (symTags.has("left_mag") && blobTags.has("left_mag")) score += 8;
   if (symTags.has("right_mag") && blobTags.has("right_mag")) score += 8;
+
+  // Generic cross-system mismatch penalty: when the symptom clearly names a system
+  // (landing gear, avionics, flight controls, fuel, propeller, ...) but the candidate
+  // record's own system tags don't overlap with it at all, it's very likely the wrong
+  // case (e.g. a "landing gear inop" squawk matching a record that's actually about a
+  // fuel strainer). This complements the hand-tuned magneto/battery blocks above for
+  // every other system, rather than requiring a bespoke block per system.
+  const symSystems = systemsOf(symTags);
+  const blobSystems = systemsOf(blobTags);
+  if (symSystems.length && blobSystems.length && !symSystems.some(s => blobSystems.includes(s))) {
+    score -= 12;
+  }
 
   const ac = (aircraftType ?? "").toLowerCase();
   if (ac && entry.aircraftType?.toLowerCase().includes(ac.split(/\s|-/)[0] ?? ac)) score += 3;

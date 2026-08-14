@@ -68,7 +68,49 @@ function buildSearchQuery(symptom: string, history: { role: "ai" | "mechanic"; c
   return `${symptom} ${mechanicNotes}`.trim();
 }
 
-function extractInspectStep(work: string): string | null {
+/**
+ * Scan `work` for every sentence matching any of `patterns`, then return the one
+ * whose words overlap most with `symptom` — not just whichever pattern/sentence
+ * happens to appear first. A record covering a multi-item inspection (e.g. a
+ * 50/100hr entry) often contains several "inspected X..." sentences; grabbing
+ * the first one regardless of relevance produced cross-system recommendations
+ * (e.g. a nav-light squawk being told to inspect the fuel vent system).
+ */
+function pickBestSentence(work: string, patterns: RegExp[], symptom: string): string | null {
+  const symWords = new Set(
+    symptom.toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length > 3),
+  );
+
+  const candidates: string[] = [];
+  for (const re of patterns) {
+    const flags = re.flags.includes("g") ? re.flags : re.flags + "g";
+    const globalRe = new RegExp(re.source, flags);
+    let m: RegExpExecArray | null;
+    let guard = 0;
+    while ((m = globalRe.exec(work)) && guard < 25) {
+      candidates.push(m[0].trim());
+      guard++;
+      if (m[0].length === 0) globalRe.lastIndex++;
+    }
+  }
+  if (!candidates.length) return null;
+  if (!symWords.size) return candidates[0];
+
+  let best = candidates[0];
+  let bestScore = -1;
+  for (const c of candidates) {
+    const cLower = c.toLowerCase();
+    let score = 0;
+    for (const w of symWords) if (cLower.includes(w)) score++;
+    if (score > bestScore) {
+      bestScore = score;
+      best = c;
+    }
+  }
+  return best;
+}
+
+function extractInspectStep(work: string, symptom = ""): string | null {
   const inspectPatterns = [
     /inspected[^.]{10,180}\./i,
     /checked[^.]{10,180}\./i,
@@ -77,16 +119,13 @@ function extractInspectStep(work: string): string | null {
     /cleaned[^.]{10,180}\./i,
     /measured[^.]{10,180}\./i,
     /attempted to duplicate[^.]{5,120}\./i,
-    /pilot report[^.]{10,200}\./i,
   ];
-  for (const re of inspectPatterns) {
-    const m = work.match(re);
-    if (m) return m[0].trim();
-  }
-  return null;
+  // Deliberately no "pilot report[^.]{10,200}\." pattern here — matching it just
+  // echoes the pilot's own complaint back as the "next step" (non-actionable).
+  return pickBestSentence(work, inspectPatterns, symptom);
 }
 
-function extractRepairStep(work: string): string | null {
+function extractRepairStep(work: string, symptom = ""): string | null {
   const repairPatterns = [
     /removed[^.]{10,200}\./i,
     /replaced[^.]{10,200}\./i,
@@ -97,14 +136,10 @@ function extractRepairStep(work: string): string | null {
     /performed post inspection engine run[^.]{0,120}\./i,
     /ops check[^.]{5,120}\./i,
   ];
-  for (const re of repairPatterns) {
-    const m = work.match(re);
-    if (m) return m[0].trim();
-  }
-  return null;
+  return pickBestSentence(work, repairPatterns, symptom);
 }
 
-function extractInspectionStep(work: string): string | null {
+function extractInspectionStep(work: string, symptom = ""): string | null {
   const patterns = [
     /accomplished[^.]{10,200}\./i,
     /completed[^.]{10,200}inspection[^.]{0,80}\./i,
@@ -112,11 +147,7 @@ function extractInspectionStep(work: string): string | null {
     /leak check satisfactory[^.]{0,40}\./i,
     /torqued[^.]{10,160}\./i,
   ];
-  for (const re of patterns) {
-    const m = work.match(re);
-    if (m) return m[0].trim();
-  }
-  return null;
+  return pickBestSentence(work, patterns, symptom);
 }
 
 function mechanicFindingOk(text: string): boolean {
@@ -513,8 +544,8 @@ function stepFromSquawkCase(
   turnIndex: number,
   corpus: CorpusSearchResult,
 ): Pick<LocalAnalyzeResult, "likelyCause" | "nextStep" | "whyThisStep"> {
-  const inspect = extractInspectStep(top.workPerformed);
-  const repair = extractRepairStep(top.workPerformed);
+  const inspect = extractInspectStep(top.workPerformed, symptom);
+  const repair = extractRepairStep(top.workPerformed, symptom);
   const squawkText = top.squawk?.trim() || symptom.trim();
   const primary = corpus.primarySource?.citation ?? `${top.tailNumber} work log`;
 
@@ -554,7 +585,7 @@ function stepFromInspectionCase(
   turnIndex: number,
   corpus: CorpusSearchResult,
 ): Pick<LocalAnalyzeResult, "likelyCause" | "nextStep" | "whyThisStep"> {
-  const step = extractInspectionStep(top.workPerformed);
+  const step = extractInspectionStep(top.workPerformed, symptom);
   const primary = corpus.primarySource?.citation ?? `${top.tailNumber} inspection entry`;
   const likelyCause = `Per inspection documentation (${primary}): ${symptom.slice(0, 100)}.`;
 
@@ -638,7 +669,7 @@ export function analyzeLocally(input: LocalAnalyzeInput): LocalAnalyzeResult {
     }
 
     if (mechanicFoundIssue(lastFinding) && top) {
-      const repair = extractRepairStep(top.workPerformed);
+      const repair = extractRepairStep(top.workPerformed, input.symptom);
       return wrapResult(
         {
           ...stepFn(input.symptom, top, turnIndex, corpus),
