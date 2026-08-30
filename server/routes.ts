@@ -355,7 +355,10 @@ export async function registerRoutes(httpServer: Server, app: Express): Promise<
   });
 
   app.get("/api/troubleshoot/case/:caseNumber", requireAuth, (req, res) => {
-    const normalized = normalizeCaseNumber(req.params.caseNumber);
+    const caseNumber = Array.isArray(req.params.caseNumber)
+      ? req.params.caseNumber[0]
+      : req.params.caseNumber;
+    const normalized = normalizeCaseNumber(caseNumber);
     if (!normalized) {
       return res.status(400).json({ error: "Invalid case number. Use format SK2026-0001." });
     }
