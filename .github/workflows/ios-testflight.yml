@@ -34,9 +34,9 @@ jobs:
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" $P || true
       - name: Write App Store Connect API key
         env:
-          K: $KID
-          I: $ISS
-          T: $TEAM
+          K: ${{ secrets.ASC_KEY_ID }}
+          I: ${{ secrets.ACS_ISSUER_ID }}
+          T: ${{ secrets.APPLE_TEAM_ID }}
           P8: ${{ secrets.ACS_KEY_P8_BASE64 }}
         run: |
           K=$(echo "$K" | tr -d '[:space:]'); I=$(echo "$I" | tr -d '[:space:]'); T=$(echo "$T" | tr -d '[:space:]')
