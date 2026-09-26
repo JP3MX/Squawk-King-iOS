@@ -1,10 +1,9 @@
+# Deploy scaffolding for the People's Choice FastAPI backend (backend/).
+# Added because the repo carried no self-contained deploy config (Emergent-managed).
 [build]
 builder = "nixpacks"
-buildCommand = "rm -rf dist && npm install && npm run build"
-# v1.0.3 ia-brain-merge — do NOT rm node_modules/.cache (Railway mounts it; causes "Device or resource busy")
 
 [deploy]
-startCommand = "npm start"
 healthcheckPath = "/api/health"
 healthcheckTimeout = 120
 restartPolicyType = "on_failure"

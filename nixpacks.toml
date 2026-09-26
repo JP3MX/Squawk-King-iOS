@@ -1,14 +1,14 @@
-[variables]
-NIXPACKS_NO_CACHE = '1'
-
+# Build ONLY the FastAPI backend in backend/. All deps are on PyPI now
+# AI chat uses the official OpenAI client, so this is a plain PyPI build with
+# no private Emergent package index or binary wheel dependency.
 [phases.setup]
-nixPkgs = ["nodejs_20", "python3", "gcc", "gnumake"]
+nixPkgs = ["python311", "gcc"]
 
 [phases.install]
-cmds = ["npm install"]
-
-[phases.build]
-cmds = ["rm -rf dist && echo 'build-v1.0.3-ia-brain-merge' && npm run build"]
+cmds = [
+  "python -m venv --copies /opt/venv",
+  ". /opt/venv/bin/activate && pip install --upgrade pip && pip install -r backend/requirements.txt"
+]
 
 [start]
-cmd = "npm start"
+cmd = ". /opt/venv/bin/activate && cd backend && uvicorn server:app --host 0.0.0.0 --port ${PORT:-8000}"

@@ -1,1 +1,0 @@
-﻿/ Pilot Reports Instructor side mic port does not work. Operational check of Com1/2 check well. Suspect Com 2 Mic. button not in the "0n" position. When activated while testing, Coms worked as they should. No further issue noted at this time. / [REDACTED MECHANIC] # [REDACTED CERTIFICATE] Date: 4/8/26 Signature: [REDACTED MECHANIC]

@@ -1,23 +1,33 @@
 name: iOS TestFlight
 on:
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   build:
     runs-on: macos-15
     env:
       BUNDLE_ID: com.jp3aviation.squawkking
+      REACT_APP_BACKEND_URL: ${{ vars.REACT_APP_BACKEND_URL || 'https://backend-production-81bd5.up.railway.app' }}
+      CI: false
+    defaults:
+      run:
+        working-directory: frontend
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20, cache: npm }
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
       - run: npm ci
-      - run: npm install @capacitor/ios@^7.6.7 --no-save
+      - run: npm install @capacitor/ios@^8.5.0 --no-save
       - run: npm run build
-      - name: Add iOS platform (first run) and sync
+      - name: Add iOS platform and sync
         run: |
           [ -d ios ] || npx cap add ios
           npx cap sync ios
-      - name: Set version, encryption flag
+      - name: Set build number and encryption flag
         run: |
           P=ios/App/App/Info.plist
           /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ github.run_number }}" $P
@@ -26,9 +36,10 @@ jobs:
         run: |
           mkdir -p ~/private_keys
           echo "${{ secrets.ACS_KEY_P8_BASE64 }}" | base64 --decode > ~/private_keys/AuthKey_${{ secrets.ASC_KEY_ID }}.p8
-      - name: Archive (cloud-managed signing)
+      - name: Archive
         run: |
-          xcodebuild -workspace ios/App/App.xcworkspace -scheme App -configuration Release \
+          if [ -d ios/App/App.xcworkspace ]; then SRC="-workspace ios/App/App.xcworkspace"; else SRC="-project ios/App/App.xcodeproj"; fi
+          xcodebuild $SRC -scheme App -configuration Release \
             -archivePath $RUNNER_TEMP/App.xcarchive -destination 'generic/platform=iOS' \
             DEVELOPMENT_TEAM=${{ secrets.APPLE_TEAM_ID }} PRODUCT_BUNDLE_IDENTIFIER=$BUNDLE_ID \
             CODE_SIGN_STYLE=Automatic -allowProvisioningUpdates \

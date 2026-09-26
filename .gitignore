@@ -1,31 +1,94 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# IDE and editors
+.idea/
+.vscode/
+
+# Dependencies
 node_modules/
+/node_modules
+/.pnp
+.pnp.js
+.yarn/install-state.gz
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Testing
+/coverage
+
+# Next.js
+/.next/
+/out/
+next-env.d.ts
+*.tsbuildinfo
+
+# Production builds
+/build
 dist/
+dist
+
+# Environment files (comprehensive coverage)
+
+*token.json*
+*credentials.json*
+
+# Logs and debug files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+dump.rdb
+
+# System files
+.DS_Store
+*.pem
+
+# Python
+__pycache__/
+*pyc*
+venv/
+.venv/
+
+# Development tools
+chainlit.md
+.chainlit
+.ipynb_checkpoints/
+.ac
+
+# Deployment
+.vercel
+
+# Data and databases
+agenthub/agents/youtube/db
+
+# Archive files and large assets
+**/*.zip
+**/*.tar.gz
+**/*.tar
+**/*.tgz
+*.pack
+*.deb
+*.dylib
+
+# Build caches
+.cache/
+
+memory/test_credentials.md
+
+# Mobile development
+android-sdk/
 .env
-*.local
+.env.*
+!frontend/.env.production
+*.env
+credentials.json
+*.key
+.credentials
 
-# Visual regression — actual and diff are ephemeral (CI artifacts)
-# Gold masters ARE committed — they are the source of truth
-.visual-regression/actual/
-.visual-regression/diff/
-.visual-regression/report.json
-.visual-regression/test-output.log
-.visual-regression/slack-payload.json
-
-# SQLite
-data.db
-*.db
-*.db-shm
-*.db-wal
-
-# Capacitor Android build
-android/
-
-# Leftover downloaded CLI tool binary — not source, not needed
-.railway-cli/
-
-# Local portable Node / tooling (not for deploy)
-.tools/
-
-# Unredacted corpus backups — contain raw mechanic name/cert/PII, never commit
-server/ia-agent/training/*.pre-*-import.backup.json
-
+# Release signing — NEVER commit
+*.keystore
+RELEASE_KEYSTORE_CREDENTIALS_DO_NOT_COMMIT.txt
+keystore.properties

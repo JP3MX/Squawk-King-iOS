@@ -1,9 +1,0 @@
-node_modules
-dist
-.env
-*.db
-*.db-shm
-*.db-wal
-android
-.railway-cli
-.git
