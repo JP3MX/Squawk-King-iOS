@@ -24,7 +24,7 @@ from openai import AsyncOpenAI
 from bson import ObjectId
 from pypdf import PdfReader
 from fastapi import FastAPI, APIRouter, HTTPException, Depends, Request, UploadFile, File, Form, Header, Query
-from fastapi.responses import StreamingResponse, Response, JSONResponse
+from fastapi.responses import StreamingResponse, Response, JSONResponse, HTMLResponse
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, EmailStr, Field
@@ -477,8 +477,60 @@ class ChangePwInput(BaseModel):
     current_password: str
     new_password: str
 
+def _public_base_url(request: Request) -> str:
+    env = os.environ.get("PUBLIC_BASE_URL", "").strip().rstrip("/")
+    if env:
+        return env
+    proto = request.headers.get("x-forwarded-proto", request.url.scheme).split(",")[0].strip()
+    host = request.headers.get("x-forwarded-host", request.headers.get("host", request.url.netloc)).split(",")[0].strip()
+    if not host.startswith(("localhost", "127.")):
+        proto = "https"
+    return f"{proto}://{host}"
+
+def _reset_link(origin_url: Optional[str], request: Request, token: str) -> str:
+    """Native apps (Capacitor iOS/Android) report capacitor://localhost or https://localhost,
+    which can't be opened from an email. In that case (or when no web origin is known),
+    send the user to the backend-hosted reset page, which works in any browser."""
+    origin = (origin_url or "").strip().rstrip("/")
+    from urllib.parse import urlparse
+    u = urlparse(origin) if origin else None
+    web_ok = bool(u and u.scheme in ("http", "https") and u.hostname and u.hostname not in ("localhost", "127.0.0.1"))
+    if web_ok:
+        return f"{origin}/reset?token={token}"
+    return f"{_public_base_url(request)}/api/reset-page?token={token}"
+
+RESET_PAGE_HTML = """<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Reset password - Squawk King IA</title>
+<style>body{margin:0;background:#0b0d10;color:#e8eaed;font-family:-apple-system,Segoe UI,Roboto,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}
+.c{width:100%;max-width:380px}h1{font-size:22px;margin:0 0 6px}p{color:#9aa0a6;font-size:14px}
+label{display:block;font-size:12px;letter-spacing:.15em;text-transform:uppercase;color:#9aa0a6;margin:16px 0 6px}
+input{width:100%;box-sizing:border-box;padding:12px;background:#15181c;border:1px solid #2a2f36;color:#fff;font-size:16px;border-radius:4px}
+button{margin-top:22px;width:100%;padding:14px;background:#FF4F00;color:#fff;border:0;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;border-radius:4px}
+.m{margin-top:16px;padding:12px;border-radius:4px;font-size:14px;display:none}.e{background:#3a1515;color:#ffb4b4}.s{background:#123a1f;color:#b4ffc8}</style></head>
+<body><div class="c"><div style="font-weight:900;letter-spacing:.05em;margin-bottom:24px">SQUAWK KING IA</div>
+<h1>Set a new password</h1><p>Choose a new password, then sign back in on the app.</p>
+<form id="f"><label>New password</label><input id="p" type="password" minlength="6" required autocomplete="new-password">
+<label>Confirm password</label><input id="c" type="password" minlength="6" required autocomplete="new-password">
+<button id="b" type="submit">Update password</button></form><div id="m" class="m"></div></div>
+<script>
+const t=new URLSearchParams(location.search).get('token'),m=document.getElementById('m'),f=document.getElementById('f');
+function show(x,ok){m.textContent=x;m.className='m '+(ok?'s':'e');m.style.display='block'}
+if(!t){show('This link is missing its token. Request a new one from the app.');f.style.display='none'}
+f.onsubmit=async e=>{e.preventDefault();const p=document.getElementById('p').value,c=document.getElementById('c').value;
+if(p.length<6)return show('Password must be at least 6 characters');if(p!==c)return show('Passwords do not match');
+const b=document.getElementById('b');b.disabled=true;b.textContent='Updating...';
+try{const r=await fetch('/api/auth/reset-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:t,new_password:p})});
+const d=await r.json().catch(()=>({}));if(r.ok){f.style.display='none';show('Password updated. Open Squawk King IA and sign in with your new password.',true)}
+else{show(typeof d.detail==='string'?d.detail:'Could not reset password. Request a new link.');b.disabled=false;b.textContent='Update password'}}
+catch(err){show('Network error. Check your connection and try again.');b.disabled=false;b.textContent='Update password'}};
+</script></body></html>"""
+
+@api_router.get("/reset-page", response_class=HTMLResponse, include_in_schema=False)
+async def reset_page():
+    return HTMLResponse(RESET_PAGE_HTML, headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
+
 @api_router.post("/auth/forgot-password")
-async def forgot_password(payload: ForgotInput):
+async def forgot_password(payload: ForgotInput, request: Request):
     email = payload.email.lower()
     now = datetime.now(timezone.utc)
     window_start = (now - timedelta(minutes=RESET_RATE_WINDOW_MIN)).isoformat()
@@ -504,8 +556,7 @@ async def forgot_password(payload: ForgotInput):
         "email": email, "token": token, "expires_at": expires.isoformat(),
         "used": False, "created_at": now.isoformat(),
     })
-    origin = (payload.origin_url or "").rstrip("/") or os.environ.get("CORS_ORIGINS", "").split(",")[0].rstrip("/")
-    link = f"{origin}/reset?token={token}"
+    link = _reset_link(payload.origin_url, request, token)
     send_reset_email(email, link)
     return generic
 
