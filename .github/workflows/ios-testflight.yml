@@ -30,6 +30,12 @@ jobs:
         run: |
           [ -d ios ] || npx cap add ios
           npx cap sync ios
+      - name: Install app icon
+        run: |
+          D=ios/App/App/Assets.xcassets/AppIcon.appiconset
+          rm -f $D/*.png
+          cp ios-assets/AppIcon-1024.png $D/AppIcon-512@2x.png
+          echo '{"images":[{"filename":"AppIcon-512@2x.png","idiom":"universal","platform":"ios","size":"1024x1024"}],"info":{"author":"xcode","version":1}}' > $D/Contents.json
       - name: Set build number and encryption flag
         run: |
           P=ios/App/App/Info.plist
