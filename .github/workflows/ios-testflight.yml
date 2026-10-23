@@ -1,7 +1,7 @@
 name: iOS TestFlight
 on:
   push:
-    branches: [codex/apple-storekit-20261017]
+    branches: [main]
     paths: ['frontend/native-storekit/**', 'frontend/scripts/install-storekit.rb', 'frontend/capacitor.config.ts', '.github/workflows/ios-testflight.yml']
   workflow_dispatch:
     inputs:
@@ -14,6 +14,7 @@ permissions:
 jobs:
   build:
     runs-on: macos-15
+    environment: testflight
     env:
       BUNDLE_ID: com.jp3aviation.squawkking
       SQUAWK_APP_URL: ${{ vars.SQUAWK_APP_URL || 'https://web-production-5a733.up.railway.app' }}
@@ -58,7 +59,9 @@ jobs:
       - name: Set build number and encryption flag
         run: |
           P=ios/App/App/Info.plist
-          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion ${{ github.run_number }}" $P
+          # This repo's run numbers restart at 1, but builds 1-12 were already uploaded from the old
+          # repo. App Store Connect rejects a build number that is not higher, so offset it.
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $(( ${{ github.run_number }} + 100 ))" $P
           /usr/libexec/PlistBuddy -c "Add :ITSAppUsesNonExemptEncryption bool false" $P || true
           /usr/libexec/PlistBuddy -c "Delete :UIStatusBarStyle" $P 2>/dev/null || true
           /usr/libexec/PlistBuddy -c "Add :UIStatusBarStyle string UIStatusBarStyleLightContent" $P
