@@ -20,6 +20,9 @@ export default function Workspace() {
   const [showWorkbench, setShowWorkbench] = useState(() => window.innerWidth >= 1024);
   const [showMobileNav, setShowMobileNav] = useState(false);
   const [acMenu, setAcMenu] = useState(false);
+  const [showAircraftForm, setShowAircraftForm] = useState(false);
+  const [aircraftDraft, setAircraftDraft] = useState({ tail_number: "", make: "", model: "", year: "", serial_number: "", configuration: "" });
+  const [savingAircraft, setSavingAircraft] = useState(false);
   const [showChangePw, setShowChangePw] = useState(false);
   const [billing, setBilling] = useState(null);
   const [showUpgrade, setShowUpgrade] = useState(false);
@@ -89,10 +92,33 @@ export default function Workspace() {
     toast.success(`Aircraft set: ${ac.make} ${ac.model}`);
   };
 
-  const addAircraft = async () => {
-    const { data } = await api.post("/aircraft", { make: "", model: "", tail_number: "New Aircraft", confirmed: false });
-    await loadAircraft();
-    assignAircraft(data);
+  const addAircraft = () => {
+    setAcMenu(false);
+    setAircraftDraft({ tail_number: "", make: "", model: "", year: "", serial_number: "", configuration: "" });
+    setShowAircraftForm(true);
+  };
+
+  const saveAircraft = async (e) => {
+    e.preventDefault();
+    if (savingAircraft) return;
+    const payload = Object.fromEntries(Object.entries(aircraftDraft).map(([key, value]) => [key, value.trim()]));
+    if (!payload.tail_number || !payload.make || !payload.model) {
+      toast.error("Tail number, make and model are required");
+      return;
+    }
+    setSavingAircraft(true);
+    try {
+      const { data } = await api.post("/aircraft", { ...payload, confirmed: false });
+      await loadAircraft();
+      setShowAircraftForm(false);
+      setShowMobileNav(false);
+      await assignAircraft(data);
+      toast.success("Aircraft saved");
+    } catch (error) {
+      toast.error("Could not save aircraft. Please try again.");
+    } finally {
+      setSavingAircraft(false);
+    }
   };
 
   const onAircraftSaved = (updated) => {
@@ -272,6 +298,25 @@ export default function Workspace() {
         <section className="w-[380px] max-sm:w-full shrink-0 max-lg:absolute max-lg:inset-y-0 max-lg:right-0 max-lg:z-30 max-lg:shadow-2xl">
           <Workbench aircraft={activeAircraft} onAircraftSaved={onAircraftSaved} />
         </section>
+      )}
+
+      {showAircraftForm && (
+        <div className="fixed inset-0 z-[100] bg-black/70 flex items-center justify-center p-4" role="presentation">
+          <form onSubmit={saveAircraft} role="dialog" aria-modal="true" aria-label="Add aircraft" data-testid="aircraft-form" className="bg-card border border-border w-full max-w-lg max-h-[90vh] overflow-y-auto p-5 space-y-4">
+            <h2 className="font-head font-bold text-xl">Add Aircraft</h2>
+            <p className="text-xs text-muted-foreground">Nothing is saved until you select Save.</p>
+            {[[ "tail_number", "Tail number" ], [ "make", "Make" ], [ "model", "Model" ], [ "year", "Year" ], [ "serial_number", "Serial number" ], [ "configuration", "Configuration" ]].map(([key, label]) => (
+              <label key={key} className="block text-sm space-y-1">
+                <span>{label}</span>
+                <input aria-label={label} value={aircraftDraft[key]} required={["tail_number", "make", "model"].includes(key)} onChange={(e) => setAircraftDraft((prev) => ({ ...prev, [key]: e.target.value }))} className="w-full bg-secondary border border-border px-3 py-2 text-foreground" />
+              </label>
+            ))}
+            <div className="flex justify-end gap-3">
+              <button type="button" disabled={savingAircraft} onClick={() => setShowAircraftForm(false)} className="border border-border px-4 py-2">Cancel</button>
+              <button type="submit" disabled={savingAircraft} className="bg-primary text-white px-4 py-2 disabled:opacity-50">{savingAircraft ? "Saving..." : "Save"}</button>
+            </div>
+          </form>
+        </div>
       )}
 
       <ChangePasswordModal open={showChangePw} onClose={() => setShowChangePw(false)} />
