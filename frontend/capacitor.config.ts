@@ -1,27 +1,26 @@
 import type { CapacitorConfig } from '@capacitor/cli';
 
-// iOS wrapper loads the live Squawk King V2.0 web app (Next.js on Railway).
-// Safe-area handling lives in V2 (viewport-fit=cover + env(safe-area-inset-*)).
-const LIVE_URL = process.env.SQUAWK_APP_URL || 'https://web-production-5a733.up.railway.app';
-const origin = new URL(LIVE_URL);
-if (origin.protocol !== 'https:' || origin.origin !== LIVE_URL || (origin.port && origin.port !== '443')) throw new Error('SQUAWK_APP_URL must be an HTTPS origin');
+// Squawk King IA V3: by default the iOS app ships the bundled V3 React build
+// (webDir) which talks to the V3 FastAPI backend (REACT_APP_BACKEND_URL).
+// Set SQUAWK_APP_URL only to deliberately load a remote HTTPS origin instead.
+const REMOTE_URL = (process.env.SQUAWK_APP_URL || '').trim();
+let server: CapacitorConfig['server'] | undefined;
+if (REMOTE_URL) {
+  const origin = new URL(REMOTE_URL);
+  if (origin.protocol !== 'https:' || origin.origin !== REMOTE_URL || (origin.port && origin.port !== '443')) throw new Error('SQUAWK_APP_URL must be an HTTPS origin');
+  server = { url: REMOTE_URL, cleartext: false, allowNavigation: [origin.hostname] };
+}
 
 const config: CapacitorConfig = {
   appId: 'com.jp3aviation.squawkking',
   appName: 'Squawk King IA',
-  appendUserAgent: 'SquawkKingIOS/2',
+  appendUserAgent: 'SquawkKingIOS/3',
   webDir: 'build',
   backgroundColor: '#0c1013',
-  server: {
-    url: LIVE_URL,
-    cleartext: false,
-    allowNavigation: [origin.hostname],
-  },
-  // 'never' = WKWebView fills the screen and exposes real env(safe-area-inset-*)
-  // values to CSS; V2's layout pads itself below the status bar.
+  ...(server ? { server } : {}),
   ios: { contentInset: 'never', backgroundColor: '#0c1013' },
-  // CapacitorHttp intentionally off: V2 is same-origin (no CORS) and uses
-  // cookie-based JWT auth, which must stay in the WKWebView cookie jar.
+  // CapacitorHttp stays off so fetch() streaming (SSE chat) works; the backend
+  // must allow origin capacitor://localhost via CORS (see backend/server.py).
 };
 
 export default config;

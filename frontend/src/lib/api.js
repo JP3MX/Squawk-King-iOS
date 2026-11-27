@@ -10,7 +10,9 @@ export const API = `${BACKEND_URL}/api`;
 
 // The backend authenticates with a JWT bearer token (localStorage.sk_token),
 // attached by the request interceptor below — not a session cookie.
-export const api = axios.create({ baseURL: API, withCredentials: true });
+// Bearer-only: credentialed CORS requests are rejected when the backend allows
+// origin "*", which blocked every call from the bundled iOS app (capacitor://localhost).
+export const api = axios.create({ baseURL: API, withCredentials: false });
 
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("sk_token");
@@ -30,7 +32,7 @@ export function authFetchInit(options = {}) {
   const token = localStorage.getItem("sk_token");
   const headers = new Headers(options.headers || {});
   if (token) headers.set("Authorization", `Bearer ${token}`);
-  return { ...options, credentials: "include", headers };
+  return { ...options, credentials: "omit", headers };
 }
 
 export function formatApiErrorDetail(detail) {

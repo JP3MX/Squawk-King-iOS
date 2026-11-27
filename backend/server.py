@@ -56,13 +56,36 @@ OPENAI_MODELS = [
     {"id": "gpt-5.4", "label": "GPT-5.4", "note": "Recommended — balanced reasoning"},
     {"id": "gpt-5.4-mini", "label": "GPT-5.4 Mini", "note": "Faster, lighter"},
     {"id": "gpt-5.5", "label": "GPT-5.5", "note": "Higher capability"},
-    {"id": "gpt-5.6-terra", "label": "GPT-5.6 Terra", "note": "Latest flagship"},
     {"id": "gpt-5", "label": "GPT-5", "note": "General purpose"},
     {"id": "gpt-4.1", "label": "GPT-4.1", "note": "Legacy, reliable"},
     {"id": "gpt-4o", "label": "GPT-4o", "note": "Legacy omni"},
     {"id": "o3", "label": "o3", "note": "Deep reasoning"},
 ]
 ALLOWED_MODEL_IDS = {m["id"] for m in OPENAI_MODELS}
+
+LLM_ERROR_MESSAGES = {
+    "auth": "AI service authentication failed on the server. The administrator has been notified.",
+    "rate_limit": "AI service is busy or over quota. Please retry shortly.",
+    "model_unavailable": "The selected AI model is unavailable. Choose another model and retry.",
+    "timeout": "AI service timed out. Please retry.",
+    "unknown": "AI generation failed. Please retry.",
+}
+
+
+def classify_llm_error(e: Exception) -> str:
+    """Map OpenAI SDK exceptions to user-safe categories (never exposes secrets)."""
+    import openai as _oa
+    if isinstance(e, (_oa.AuthenticationError, _oa.PermissionDeniedError)):
+        return "auth"
+    if isinstance(e, _oa.RateLimitError):
+        return "rate_limit"
+    if isinstance(e, _oa.NotFoundError):
+        return "model_unavailable"
+    if isinstance(e, _oa.BadRequestError) and "model" in str(getattr(e, "message", "")).lower():
+        return "model_unavailable"
+    if isinstance(e, (_oa.APITimeoutError, _oa.APIConnectionError)):
+        return "timeout"
+    return "unknown"
 DEFAULT_MODEL = "gpt-5.4"
 
 # --- Billing / subscription config ---
@@ -1088,25 +1111,33 @@ async def stream_chat(session_id: str, user: dict, text: str):
                 "corpus": [{"make": r["make"], "model": r["model"], "ata": r.get("ata"),
                             "symptom": r["symptom"], "likely_cause": r["likely_cause"]} for r in corpus_hits]}
         yield f"data: {json.dumps({'type': 'meta', 'meta': meta})}\n\n"
-        try:
-            stream = await openai_client.chat.completions.create(
-                model=model,
-                messages=[
-                    {"role": "system", "content": system_prompt},
-                    {"role": "user", "content": user_payload},
-                ],
-                stream=True,
-            )
-            async for chunk in stream:
-                if not chunk.choices:
+        models_to_try = [model] + ([DEFAULT_MODEL] if model != DEFAULT_MODEL else [])
+        for attempt_model in models_to_try:
+            try:
+                stream = await openai_client.chat.completions.create(
+                    model=attempt_model,
+                    messages=[
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": user_payload},
+                    ],
+                    stream=True,
+                )
+                async for chunk in stream:
+                    if not chunk.choices:
+                        continue
+                    delta = chunk.choices[0].delta.content or ""
+                    if delta:
+                        full += delta
+                        yield f"data: {json.dumps({'type': 'delta', 'content': delta})}\n\n"
+                break
+            except Exception as e:
+                kind = classify_llm_error(e)
+                logger.error(f"LLM stream error [{kind}] model={attempt_model}: {type(e).__name__}")
+                # Retry once on the default model only if the chosen model is unavailable and nothing streamed yet.
+                if kind == "model_unavailable" and not full and attempt_model != models_to_try[-1]:
                     continue
-                delta = chunk.choices[0].delta.content or ""
-                if delta:
-                    full += delta
-                    yield f"data: {json.dumps({'type': 'delta', 'content': delta})}\n\n"
-        except Exception as e:
-            logger.error(f"LLM stream error: {e}")
-            yield f"data: {json.dumps({'type': 'error', 'content': 'AI generation failed. Please retry.'})}\n\n"
+                yield f"data: {json.dumps({'type': 'error', 'code': kind, 'content': LLM_ERROR_MESSAGES[kind]})}\n\n"
+                break
         assistant_message_id = None
         if full.strip():
             assistant_message_id = str(uuid.uuid4())
@@ -1334,6 +1365,12 @@ async def startup():
 
 app.include_router(api_router)
 cors_origins = [origin.strip() for origin in os.environ.get("CORS_ORIGINS", "*").split(",") if origin.strip()]
+# The bundled V3 iOS app runs at capacitor://localhost; always allow it when an
+# explicit origin list is configured (with "*" it is already allowed).
+if cors_origins != ["*"]:
+    for _native_origin in ("capacitor://localhost", "ionic://localhost"):
+        if _native_origin not in cors_origins:
+            cors_origins.append(_native_origin)
 app.add_middleware(
     CORSMiddleware,
     allow_credentials=cors_origins != ["*"],
